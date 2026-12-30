@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Day | Juguetería en Maipú: peluches, figuras y coleccionables</title>
+<meta name="description" content="Juguetería en Mall Pumay, Maipú. Peluches, figuras, llaveros, squishy y mochilas de Stitch, Sanrio, One Piece, Pokémon y Snoopy. Envíos a todo Chile.">
+<meta name="theme-color" content="#C4161C">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="img/escenario.webp" as="image">
+<link rel="preload" href="fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima")</script>
+<style>
+@font-face { font-family: Jost; src: url(fonts/jost.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Alfa; src: url(fonts/alfa.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Playfair; src: url(fonts/playfair-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --rojo: #C4161C;
+  --granate: #A80F26;
+  --oro: #D9A441;
+  --marfil: #FFF1CF;
+  --marino: #14264B;
+  --gris: #5A5454;
+  --rosa: #F4AEBD;
+  --celeste: #A5D7EC;
+  --verde: #0F5B46;
+  --rebote: cubic-bezier(.3, 1.6, .5, 1);
+  --lado: clamp(1rem, 3vw, 2.6rem);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 4rem; }
+body { font: 400 1.0625rem/1.5 Jost, system-ui, sans-serif; color: #000; background: #fff; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; padding: .6rem 1rem; }
+.dentro { max-width: 1400px; margin: auto; padding-inline: var(--lado); }
+.titulo { font: clamp(1.8rem, 3.7vw, 3rem)/1.1 Alfa, serif; color: var(--rojo); text-align: center; text-wrap: balance; }
+.boton { transition: translate .15s; display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.7rem; background: var(--rojo); color: #fff; font-weight: 600; text-transform: uppercase; text-decoration: none; text-align: center; }
+.boton:hover { background: #930D13; }
+.boton:active { translate: 0 2px; }
+.boton.negro { background: #000; }
+.boton.negro:hover { background: #333; }
+.boton.linea { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.boton.linea:hover { background: #000; color: #fff; }
+
+/* Cabecera */
+.aviso { background: var(--rojo); color: #fff; text-align: center; padding: .8rem var(--lado); font-weight: 600; }
+.marca { display: flex; justify-content: center; padding: 1rem 0 .4rem; }
+.marca a { display: flex; align-items: center; gap: .9rem; font: clamp(1.7rem, 3vw, 2.2rem)/1 Alfa, serif; color: var(--rojo); text-decoration: none; }
+.marca img { width: 68px; height: 68px; border-radius: 50%; }
+.menu { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #ddd; }
+.menu ul { display: flex; justify-content: safe center; gap: clamp(1.2rem, 2.4vw, 2.3rem); overflow-x: auto; scrollbar-width: none; padding-inline: var(--lado); }
+.menu a { display: block; padding: .85rem 0; white-space: nowrap; text-transform: uppercase; text-decoration: none; }
+.menu a:hover { box-shadow: inset 0 -3px var(--rojo); }
+.menu a:focus-visible { outline-offset: -3px; }
+/* El comecocos del logo avanza y se come los puntos según lo que llevas recorrido */
+@property --boca { syntax: "<angle>"; inherits: false; initial-value: 34deg; }
+.pista { position: relative; height: 18px; margin-inline: var(--lado); background: radial-gradient(circle, var(--rojo) 2.4px, transparent 3px) 0 50% / 20px 100%; }
+.pista::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: #fff; }
+.pista i { position: absolute; top: 0; left: calc(var(--p, 0) * (100% - 17px)); width: 17px; height: 17px; border-radius: 50%; background: conic-gradient(from calc(90deg + var(--boca)), #F2B705 calc(360deg - 2 * var(--boca)), transparent 0); }
+.pista.atras i { scale: -1 1; }
+.pista.come i { animation: comer .16s linear infinite alternate; }
+@keyframes comer { to { --boca: 2deg; } }
+
+/* Portada */
+.portada { position: relative; display: grid; grid-template-columns: 57fr 43fr; min-height: min(640px, 76vh); background: var(--granate) url(img/patron.svg) center / 300px; overflow: hidden; }
+.portada .foto { position: relative; margin: -4% 0 -4% -2%; border: 9px solid var(--marfil); border-radius: 0 48% 48% 0 / 0 50% 50% 0; overflow: hidden; box-shadow: 10px 0 30px rgb(60 0 10 / .45); }
+.portada .foto { container-type: size; }
+.escena { position: absolute; left: 50%; top: 50%; translate: -51% -50%; width: max(104cqw, 156cqh); aspect-ratio: 3 / 2; }
+.escena .fondo { position: absolute; inset: -2%; width: 104%; height: 104%; max-width: none; translate: calc(var(--mx, 0) * 5px) calc(var(--my, 0) * 3px); transition: translate .4s ease-out; }
+.muneco { position: absolute; translate: calc(var(--mx, 0) * var(--f) * -6px) calc(var(--my, 0) * var(--f) * -3px); transition: translate .4s ease-out; -webkit-tap-highlight-color: transparent; }
+.muneco::before { content: ""; position: absolute; inset: auto 6% -3% 10%; height: 11%; border-radius: 50%; background: rgb(35 5 0 / .75); filter: blur(7px); }
+.muneco img { position: relative; width: 100%; height: auto; transform-origin: 50% 100%; }
+.muneco:focus-visible { outline-color: #fff; z-index: 5; }
+.anima .muneco:not(.puesto) { opacity: 0; }
+.anima .muneco.puesto::before { animation: sombra .42s ease-in backwards; }
+@keyframes sombra { from { opacity: 0; scale: .3; } }
+.portada .texto { align-self: center; padding: 3rem clamp(1rem, 3vw, 3rem); text-align: center; color: var(--marfil); }
+.portada h1 { font-weight: 400; }
+.portada .cursiva { display: block; font: italic clamp(1.5rem, 2.7vw, 2.5rem)/1.2 Playfair, serif; }
+.portada .bloque { display: block; margin: .35rem 0 1.3rem; font: clamp(2.7rem, 5.3vw, 5rem)/1 Alfa, serif; text-transform: uppercase; text-shadow: 0 2px 0 var(--oro), 0 4px 0 #8C5A12, 0 10px 18px rgb(50 0 8 / .5); }
+.portada p { max-width: 30ch; margin: 0 auto 1.6rem; font-size: 1.15rem; }
+.portada :focus-visible { outline-color: #fff; }
+
+section { padding-block: clamp(2.8rem, 5.5vw, 4.5rem); }
+section.portada { padding: 0; }
+
+/* Personajes */
+.circulos { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(1rem, 2.4vw, 2.2rem); margin-top: clamp(3.4rem, 6vw, 5rem); }
+.circulos a { display: block; text-align: center; font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.disco { display: block; position: relative; aspect-ratio: 1; margin-bottom: .9rem; border-radius: 50%; background: var(--c); }
+.disco span { position: absolute; inset: -26% 0 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 39.7% 39.7%; }
+.disco img { position: absolute; inset: 6% 6% -5%; width: 88%; height: 99%; object-fit: contain; object-position: 50% 100%; transition: transform .6s var(--rebote); }
+.anima .circulos:not(.visto) img { transform: translateY(105%); }
+.circulos img { transition-delay: calc(var(--i) * 80ms); }
+.circulos a:hover img, .circulos a:focus-visible img { transform: translateY(-5%) scale(1.07) rotate(-3deg); transition-delay: 0s; transition-duration: .35s; }
+.circulos a:hover { color: var(--rojo); }
+
+/* Productos */
+.producto { display: flex; }
+.producto button { display: flex; flex-direction: column; width: 100%; text-align: left; }
+.producto img { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 5%; margin-bottom: 1rem; }
+.producto img.entera { object-fit: cover; padding: 0; }
+.producto img { transition: transform .35s var(--rebote); }
+.producto button:hover img:not(.entera) { transform: translateY(-4%) rotate(-2deg) scale(1.03); }
+.producto .nombre { text-transform: uppercase; line-height: 1.35; font-weight: 500; }
+.producto .detalle { color: var(--gris); margin: .2rem 0 1rem; }
+.producto .pedir { margin-top: auto; padding: .55rem; box-shadow: inset 0 0 0 1.5px #555; text-align: center; text-transform: uppercase; }
+.producto button:hover .pedir { background: #000; color: #fff; }
+.carril { position: relative; margin-top: 1.8rem; }
+.elegidos { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 2.4rem) / 4); gap: 2.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px; margin: -4px; }
+.elegidos > * { scroll-snap-align: start; }
+.flecha { position: absolute; top: 30%; z-index: 2; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / .28); display: grid; place-items: center; }
+.flecha[data-ir="-1"] { left: -.6rem; }
+.flecha[data-ir="1"] { right: -.6rem; }
+.centro { text-align: center; margin-top: 2.4rem; }
+
+/* Colecciones */
+.colecciones { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(230px, 22vw, 310px); gap: 14px; margin-top: 2rem; }
+.colecciones .ancha { grid-column: span 2; }
+.colecciones .alta { grid-row: span 2; }
+.colecciones a { position: relative; display: block; height: 100%; overflow: hidden; padding: 1.1rem 1.3rem; background: var(--c) url(img/patron.svg) center / 230px; color: var(--t, var(--marfil)); font: clamp(1.25rem, 2vw, 1.8rem)/1.1 Alfa, serif; text-decoration: none; }
+.colecciones .alta a { font-size: clamp(2rem, 3.8vw, 3.3rem); }
+.colecciones img { position: absolute; left: var(--x); bottom: -2%; width: var(--w); transition: transform .65s var(--rebote); transition-delay: calc(var(--i) * 90ms); transform-origin: 50% 100%; filter: drop-shadow(0 8px 8px rgb(0 0 0 / .25)); }
+.anima .colecciones li:not(.visto) img { transform: translateY(115%); }
+.colecciones a:hover img, .colecciones a:focus-visible img { transform: translateY(-5%) rotate(var(--g, -3deg)); transition-duration: .35s; transition-delay: calc(var(--i) * 40ms); }
+.colecciones a:focus-visible { outline-offset: -6px; outline-color: #fff; }
+
+/* Garra */
+.juego { background: var(--marino) url(img/patron.svg) center / 300px; color: var(--marfil); }
+.juego .dentro { display: grid; grid-template-columns: 1fr minmax(0, 600px); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.juego h2 { font: clamp(2.3rem, 4.8vw, 4.2rem)/1.02 Alfa, serif; text-transform: uppercase; text-shadow: 0 2px 0 var(--oro), 0 4px 0 #8C5A12; }
+.juego .cursiva { font: italic clamp(1.3rem, 2.2vw, 1.9rem)/1.3 Playfair, serif; margin-top: 1.1rem; max-width: 24ch; }
+.juego :focus-visible { outline-color: var(--oro); }
+.maquina { position: relative; width: 100%; background: var(--rojo); border: 4px solid var(--oro); border-radius: 22px 22px 6px 6px; padding: 0 clamp(10px, 2vw, 20px) clamp(12px, 2vw, 20px); box-shadow: inset 0 0 0 4px #8E0D12, 0 22px 40px rgb(0 0 0 / .4); }
+.letrero { margin: clamp(12px, 2vw, 18px) auto; padding: .55em 0 .6em; background: #1a1208; border: 3px solid var(--oro); border-radius: 8px; font: clamp(1.3rem, 2.6vw, 1.9rem)/1 Alfa, serif; color: var(--oro); text-align: center; }
+.letrero.luces { animation: luces .3s steps(2) infinite; }
+@keyframes luces { to { border-color: #fff; color: #fff; } }
+.vidrio { position: relative; aspect-ratio: 1.16; overflow: hidden; border-radius: 4px; border: 5px solid var(--oro); background: linear-gradient(#FFF9EA 0 68%, #F0D8A4 68%); touch-action: manipulation; }
+.riel { position: absolute; inset: 0 0 auto; height: 11px; background: #1a1208; z-index: 30; }
+.garra { position: absolute; top: 0; left: 50%; width: 17%; translate: -50% 0; z-index: 25; pointer-events: none; }
+.cable { width: 6px; height: 26px; margin: auto; background: #1a1208; }
+.garra svg { display: block; width: 100%; overflow: visible; margin-top: -2px; }
+.dedo { transition: rotate .22s; transform-box: view-box; }
+.dedo.izq { transform-origin: 38px 34px; rotate: 16deg; }
+.dedo.der { transform-origin: 62px 34px; rotate: -16deg; }
+.cerrada .dedo { rotate: 0deg; }
+.premio { position: absolute; }
+.premio img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 4px 3px rgb(50 25 0 / .3)); }
+.premio:focus-visible { outline-color: var(--rojo); outline-offset: -2px; z-index: 24 !important; }
+.ocupada .premio { pointer-events: none; }
+.anima .vidrio:not(.visto) .premio { translate: 0 -200%; }
+.anima .vidrio.visto .premio { animation: caer .55s cubic-bezier(.5, 0, .75, 1) backwards; animation-delay: calc(var(--i) * 55ms); }
+@keyframes caer { from { translate: 0 -200%; } 72% { translate: 0 0; } 86% { translate: 0 -5%; } }
+.garra svg { transform-origin: 50% 0; }
+.papel { position: absolute; left: 50%; top: 40%; width: 11px; height: 11px; pointer-events: none; }
+.resultado { position: absolute; inset: 0; z-index: 40; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: .6rem; padding: 14px; overflow: hidden; background: repeating-conic-gradient(from 0deg at 50% 40%, #FFF9EA 0 12deg, #FBE6B4 12deg 24deg); color: #000; text-align: center; }
+.resultado[hidden] { display: none; }
+.resultado > img { height: 100%; min-height: 0; object-fit: contain; animation: salir .45s cubic-bezier(.2, 1.5, .5, 1); }
+@keyframes salir { from { scale: .5; } }
+.resultado h3 { font-size: clamp(1.1rem, 2.2vw, 1.4rem); font-weight: 700; text-transform: uppercase; margin-bottom: .6rem; line-height: 1.2; }
+.resultado h3:focus { outline: none; }
+.acciones { display: flex; flex-wrap: wrap; gap: .7rem; }
+.resultado .acciones { justify-content: center; flex-wrap: nowrap; gap: .5rem; }
+.resultado .boton { min-height: 2.75rem; padding: .4rem 1rem; white-space: nowrap; }
+.mandos { display: grid; grid-template-columns: 3.5rem 3.5rem 1fr; gap: .6rem; margin-top: clamp(12px, 2vw, 18px); }
+.mandos button { min-height: 3.4rem; border-radius: 6px; background: var(--marfil); color: #1a1208; box-shadow: 0 4px 0 #6E070B; }
+.mandos button:active { translate: 0 3px; box-shadow: 0 1px 0 #6E070B; }
+.mandos svg { display: block; margin: auto; }
+.mandos .bajar { background: var(--oro); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; }
+.mandos button:disabled { filter: saturate(.5) brightness(.8); cursor: default; }
+
+/* Catálogo */
+.bajada { max-width: 60ch; margin: .8rem auto 1.8rem; text-align: center; }
+.filtros { display: grid; gap: .6rem; justify-content: center; margin-bottom: 2.2rem; }
+.grupo { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.grupo button { min-height: 2.75rem; padding: .3rem 1.1rem; box-shadow: inset 0 0 0 1.5px #999; }
+.grupo button:hover { box-shadow: inset 0 0 0 2px #000; }
+.grupo button[aria-pressed=true] { background: var(--rojo); color: #fff; font-weight: 600; box-shadow: none; }
+.todos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.8rem 2.2rem; }
+
+/* Cómo se pide */
+.pasos { background: var(--marfil); }
+.pasos ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: 2.4rem; padding: 0; list-style: none; counter-reset: p; }
+.pasos li { position: relative; counter-increment: p; padding-left: 5.2rem; }
+.pasos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 4rem; height: 4rem; border-radius: 50%; background: var(--rojo); color: var(--marfil); font: 1.9rem/4rem Alfa, serif; text-align: center; }
+.pasos h3 { font: 1.45rem/1.2 Alfa, serif; margin-bottom: .3rem; }
+
+/* Visita */
+.toldo { position: relative; z-index: 2; height: 0; filter: drop-shadow(0 7px 6px rgb(0 0 0 / .28)); }
+.toldo i { display: block; height: 78px; background: repeating-linear-gradient(90deg, var(--rojo) 0 56px, #FFF9EA 56px 112px); -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 51px no-repeat, radial-gradient(circle at 28px 0, #000 27.5px, transparent 28px) 0 50px / 56px 28px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% 51px no-repeat, radial-gradient(circle at 28px 0, #000 27.5px, transparent 28px) 0 50px / 56px 28px repeat-x; transform-origin: 0 0; transition: transform .8s var(--rebote); }
+.anima .toldo:not(.visto) i { transform: scaleY(.12); }
+.visita { background: #F5F5F3; padding-block: 0; }
+.visita .dentro { display: grid; grid-template-columns: 1fr 1fr; padding: 0; max-width: none; align-items: stretch; }
+.visita .local { width: 100%; height: 100%; min-height: 460px; object-fit: cover; object-position: 50% 30%; }
+.visita .texto { align-self: center; max-width: 620px; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 5vw, 5rem); }
+.visita .titulo { text-align: left; padding-top: 1.5rem; }
+.visita dl { margin: 1.6rem 0; display: grid; gap: 1rem; }
+.visita dt { font-weight: 700; font-size: 1.2rem; }
+.visita dd { margin: 0; }
+.visita address { font-style: normal; margin-bottom: 1.7rem; }
+
+/* Pie */
+.pie { background: #000; color: #fff; padding-block: 3.2rem 2.4rem; }
+.pie .dentro { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.pie h2 { color: var(--oro); font-size: 1.1rem; font-weight: 500; text-transform: uppercase; margin-bottom: .8rem; }
+.pie a { display: inline-block; padding: .3rem 0; text-decoration: none; }
+.pie a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pie :focus-visible { outline-color: var(--oro); }
+
+/* Ficha */
+dialog { width: min(860px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; background: #fff; color: #000; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+.ficha { display: grid; grid-template-columns: 1fr 1fr; }
+.ficha > img { width: 100%; height: 100%; aspect-ratio: 4 / 5; max-height: 78vh; object-fit: cover; background: #fff center / 80% no-repeat; }
+.ficha > div { padding: 3.6rem 1.8rem 1.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.ficha h2 { font-size: 1.6rem; line-height: 1.2; text-transform: uppercase; }
+.ficha blockquote { padding: .8rem 1rem; background: #F5F5F3; border-left: 4px solid var(--rojo); }
+.cerrar { position: absolute; top: .6rem; right: .6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #fff; display: grid; place-items: center; z-index: 2; }
+
+@media (max-width: 860px) {
+  .menu ul { justify-content: flex-start; }
+  .marca img { width: 58px; height: 58px; }
+  .portada { grid-template-columns: 1fr; }
+  .portada .foto { margin: 0 -8%; height: min(86vw, 400px); border-width: 0 0 8px; border-radius: 0 0 50% 50% / 0 0 22% 22%; box-shadow: none; }
+  .portada .texto { padding: 1.8rem 1rem 2.6rem; }
+  .circulos { grid-template-columns: repeat(3, 1fr); gap: 2.9rem 1rem; }
+  .circulos a { font-size: 1.05rem; }
+  .elegidos { grid-auto-columns: 62%; gap: 1.4rem; }
+  .flecha { display: none; }
+  .colecciones { grid-template-columns: 1fr 1fr; grid-auto-rows: 47vw; gap: 10px; }
+  .colecciones a { padding: .9rem 1rem; }
+  .pasos ol { grid-template-columns: minmax(0, 1fr); }
+  .toldo i { zoom: .72; }
+  .juego .dentro { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .juego .cursiva { margin-inline: auto; }
+  .resultado { padding: 10px; }
+  .resultado .boton { padding: .4rem .8rem; font-size: .95rem; }
+  .todos { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+  .filtros { justify-content: stretch; }
+  .grupo { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--lado) * -1); padding: 4px var(--lado); scrollbar-width: none; }
+  .grupo button { flex: none; }
+  .visita .dentro, .pie .dentro, .ficha { grid-template-columns: minmax(0, 1fr); }
+  .visita .local { min-height: 0; height: 75vw; }
+  .ficha > img { max-height: 46vh; }
+  .ficha > div { padding: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#catalogo">Ir a los productos</a>
+<p class="aviso">Enviamos a todo Chile</p>
+<header class="marca"><a href="#"><img src="img/logo.webp" alt="" width="68" height="68">Happy Day</a></header>
+<nav class="menu" aria-label="Principal">
+  <ul>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Peluches">Peluches</a></li>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Figuras y bloques">Figuras y bloques</a></li>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Llaveros">Llaveros</a></li>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Squishy">Squishy</a></li>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Escolar">Escolar</a></li>
+    <li><a href="#catalogo" data-campo="tipo" data-valor="Regalos">Regalos</a></li>
+    <li><a href="#garra-juego">Juega a la garra</a></li>
+    <li><a href="#visita">Tiendas</a></li>
+  </ul>
+  <div class="pista" id="pista" aria-hidden="true"><i></i></div>
+</nav>
+
+<main>
+<section class="portada">
+  <div class="foto">
+    <div class="escena" id="escena">
+      <img class="fondo" src="img/escenario.webp" alt="" width="1536" height="1024">
+      <button class="muneco" data-foto="24" aria-label="Ver Gatito kawaii" style="left:25.2%;bottom:60.2%;width:10.9%;--f:1;--i:0"><img src="img/h24.webp" alt="" width="272" height="440"></button>
+      <button class="muneco" data-foto="8" aria-label="Ver Luffy de microbloques" style="left:35.4%;bottom:60.2%;width:12.6%;--f:1;--i:1"><img src="img/h8.webp" alt="" width="321" height="440"></button>
+      <button class="muneco" data-foto="29" aria-label="Ver Rengoku de Demon Slayer" style="left:46.2%;bottom:60.0%;width:13.1%;--f:1;--i:2"><img src="img/h29.webp" alt="" width="333" height="440"></button>
+      <button class="muneco" data-foto="7" aria-label="Ver Gatos gigantes" style="left:58.2%;bottom:59.8%;width:8.6%;--f:1;--i:3"><img src="img/h7.webp" alt="" width="194" height="440"></button>
+      <button class="muneco" data-foto="35" aria-label="Ver Eevee" style="left:65.4%;bottom:60.0%;width:12.4%;--f:1;--i:4"><img src="img/h35.webp" alt="" width="300" height="440"></button>
+      <button class="muneco" data-foto="37" aria-label="Ver Kuromi con vestido" style="left:20.6%;bottom:49.7%;width:13.4%;--f:2;--i:5"><img src="img/h37.webp" alt="" width="302" height="440"></button>
+      <button class="muneco" data-foto="34" aria-label="Ver Snoopy Love" style="left:58.8%;bottom:49.2%;width:13.8%;--f:2;--i:6"><img src="img/h34.webp" alt="" width="316" height="431"></button>
+      <button class="muneco" data-foto="32" aria-label="Ver Chopper" style="left:68.9%;bottom:49.2%;width:13.2%;--f:2;--i:7"><img src="img/h32.webp" alt="" width="351" height="440"></button>
+      <button class="muneco" data-foto="50" aria-label="Ver Kuromi frutilla" style="left:32.9%;bottom:49.6%;width:13.6%;--f:2;--i:8"><img src="img/h50.webp" alt="" width="338" height="423"></button>
+      <button class="muneco" data-foto="6" aria-label="Ver Stitch y Angel con patito" style="left:44.4%;bottom:31.6%;width:21.9%;--f:3;--i:9"><img src="img/h6.webp" alt="" width="395" height="440"></button>
+      <button class="muneco" data-foto="51" aria-label="Ver My Melody con frutilla" style="left:34.1%;bottom:21.9%;width:18.8%;--f:3;--i:10"><img src="img/h51.webp" alt="" width="462" height="435"></button>
+      <button class="muneco" data-foto="38" aria-label="Ver Cinnamoroll con corazón" style="left:21.3%;bottom:24.3%;width:21.2%;--f:3;--i:11"><img src="img/h38.webp" alt="" width="440" height="405"></button>
+      <button class="muneco" data-foto="49" aria-label="Ver Pompompurin" style="left:59.4%;bottom:24.8%;width:19.9%;--f:3;--i:12"><img src="img/h49.webp" alt="" width="443" height="421"></button>
+    </div>
+  </div>
+  <div class="texto">
+    <h1><span class="cursiva">Para regalar o regalarte</span> <span class="bloque">Peluches <br>y figuras</span></h1>
+    <p>Toca cualquiera para verlo de cerca, o ven a conocerlos a Mall Pumay, en Maipú.</p>
+    <a class="boton negro" href="#catalogo">Ver productos</a>
+  </div>
+</section>
+
+<section>
+  <div class="dentro">
+    <h2 class="titulo">Busca por personaje</h2>
+    <ul class="circulos" data-ver>
+      <li style="--i:0;--c:var(--celeste)"><a href="#catalogo" data-campo="personaje" data-valor="Stitch"><span class="disco"><span><img src="img/c6.webp" alt="" loading="lazy"></span></span>Stitch</a></li>
+      <li style="--i:1;--c:var(--rosa)"><a href="#catalogo" data-campo="personaje" data-valor="Sanrio"><span class="disco"><span><img src="img/c38.webp" alt="" loading="lazy"></span></span>Sanrio</a></li>
+      <li style="--i:2;--c:var(--oro)"><a href="#catalogo" data-campo="personaje" data-valor="One Piece"><span class="disco"><span><img src="img/c32.webp" alt="" loading="lazy"></span></span>One Piece</a></li>
+      <li style="--i:3;--c:var(--rojo)"><a href="#catalogo" data-campo="personaje" data-valor="Snoopy"><span class="disco"><span><img src="img/c34.webp" alt="" loading="lazy"></span></span>Snoopy</a></li>
+      <li style="--i:4;--c:var(--verde)"><a href="#catalogo" data-campo="personaje" data-valor="Pokémon"><span class="disco"><span><img src="img/c35.webp" alt="" loading="lazy"></span></span>Pokémon</a></li>
+      <li style="--i:5;--c:var(--marino)"><a href="#catalogo" data-campo="personaje" data-valor="Dragon Ball"><span class="disco"><span><img src="img/c28.webp" alt="" loading="lazy"></span></span>Dragon Ball</a></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="dentro">
+    <h2 class="titulo">Elegidos para regalar</h2>
+    <div class="carril">
+      <button class="flecha" data-ir="-1" aria-label="Ver anteriores"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <ul class="elegidos" id="elegidos"></ul>
+      <button class="flecha" data-ir="1" aria-label="Ver siguientes"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    </div>
+    <p class="centro"><a class="boton" href="#catalogo" data-campo="">Ver todo</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="dentro">
+    <h2 class="titulo">Colecciones</h2>
+    <ul class="colecciones">
+      <li class="ancha alta" data-ver style="--c:var(--rojo)"><a href="#catalogo" data-campo="tipo" data-valor="Peluches">Peluches<img src="img/c24.webp" alt="" loading="lazy" style="--x:4%;--w:36%;--g:-4deg;--i:0"><img src="img/c37.webp" alt="" loading="lazy" style="--x:58%;--w:39%;--g:4deg;--i:1"><img src="img/c38.webp" alt="" loading="lazy" style="--x:26%;--w:50%;--g:-2deg;--i:2"></a></li>
+      <li class="ancha" data-ver style="--c:var(--marino)"><a href="#catalogo" data-campo="tipo" data-valor="Figuras y bloques">Figuras y bloques<img src="img/c28.webp" alt="" loading="lazy" style="--x:44%;--w:16%;--g:-5deg;--i:0"><img src="img/c15.webp" alt="" loading="lazy" style="--x:60%;--w:37%;--g:3deg;--i:1"></a></li>
+      <li class="" data-ver style="--c:var(--oro);--t:#1a1208"><a href="#catalogo" data-campo="tipo" data-valor="Llaveros">Llaveros<img src="img/c4.webp" alt="" loading="lazy" style="--x:14%;--w:74%;--g:-5deg;--i:0"></a></li>
+      <li class="" data-ver style="--c:var(--rosa);--t:#1a1208"><a href="#catalogo" data-campo="tipo" data-valor="Squishy">Squishy<img src="img/c3.webp" alt="" loading="lazy" style="--x:-1%;--w:72%;--g:3deg;--i:0"></a></li>
+      <li class="ancha" data-ver style="--c:var(--celeste);--t:#1a1208"><a href="#catalogo" data-campo="tipo" data-valor="Escolar">Escolar<img src="img/c41.webp" alt="" loading="lazy" style="--x:24%;--w:35%;--g:-3deg;--i:0"><img src="img/c43.webp" alt="" loading="lazy" style="--x:57%;--w:41%;--g:3deg;--i:1"></a></li>
+      <li class="ancha" data-ver style="--c:var(--verde)"><a href="#catalogo" data-campo="tipo" data-valor="Regalos">Regalos<img src="img/c36.webp" alt="" loading="lazy" style="--x:38%;--w:16.5%;--g:-4deg;--i:0"><img src="img/c22.webp" alt="" loading="lazy" style="--x:70%;--w:28%;--g:4deg;--i:1"><img src="img/c20.webp" alt="" loading="lazy" style="--x:55%;--w:17%;--g:-2deg;--i:2"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="juego" id="garra-juego">
+  <div class="dentro">
+    <div>
+      <h2>Juega a la garra</h2>
+      <p class="cursiva">¿No sabes qué regalar? Baja la garra y mira qué te toca, o toca el que quieras sacar.</p>
+    </div>
+    <div class="maquina" id="maquina">
+      <div class="letrero" id="letrero">Happy Day</div>
+<div class="vidrio" id="vidrio" data-ver>
+      <div class="riel"></div>
+      <div class="garra" id="garra">
+        <div class="cable" id="cable"></div>
+        <svg viewBox="0 0 100 92" aria-hidden="true">
+          <g class="dedo izq"><path d="M38 34 16 54 20 78 34 88" fill="none" stroke="#1a1208" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="dedo der"><path d="M62 34 84 54 80 78 66 88" fill="none" stroke="#1a1208" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <path d="M28 8h44l-6 32H34z" fill="#D9A441" stroke="#1a1208" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="resultado" id="resultado" hidden>
+        <img alt="">
+        <div>
+          <h3 tabindex="-1"></h3>
+          <div class="acciones">
+            <button class="boton" id="preguntar">Preguntar</button>
+            <button class="boton linea" id="otra">Sacar otro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mandos">
+      <button data-paso="-1" aria-label="Mover la garra a la izquierda"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M16 2v18L3 11z" fill="currentColor"/></svg></button>
+      <button data-paso="1" aria-label="Mover la garra a la derecha"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 2v18l13-9z" fill="currentColor"/></svg></button>
+      <button class="bajar" id="bajar">Bajar la garra</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="dentro">
+    <h2 class="titulo">Todos los productos</h2>
+    <p class="bajada">Elige uno y pregúntanos por él. El precio y el stock te los confirmamos por mensaje.</p>
+    <div class="filtros" id="filtros"></div>
+    <p class="saltar" role="status" id="conteo"></p>
+    <ul class="todos" id="todos"></ul>
+    <p class="centro"><button class="boton" id="mas"></button></p>
+    <noscript><p class="bajada">Mira todos los productos en <a href="https://www.instagram.com/happy.dayspa/">nuestro Instagram</a>.</p></noscript>
+  </div>
+</section>
+
+<section class="pasos">
+  <div class="dentro">
+    <h2 class="titulo">Así se pide</h2>
+    <ol>
+      <li><h3>Elige</h3><p>Abre el producto que te gustó.</p></li>
+      <li><h3>Pregunta</h3><p>Copiamos tu mensaje y lo pegas en nuestro Instagram. Ahí te damos precio y stock.</p></li>
+      <li><h3>Recíbelo</h3><p>Retira en cualquiera de las dos tiendas o te lo enviamos a todo Chile.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <div class="toldo" data-ver aria-hidden="true"><i></i></div>
+  <div class="dentro">
+    <img class="local" src="img/p7.webp" alt="Peluches de gatos gigantes sobre la vitrina de la tienda" loading="lazy">
+    <div class="texto">
+      <h2 class="titulo">Ven a vernos a Maipú</h2>
+      <dl>
+        <div><dt>Local 18</dt><dd>Primer piso.</dd></div>
+        <div><dt>Módulo bajo la escalera</dt><dd>Primer piso, entrando por Av. Pajaritos.</dd></div>
+      </dl>
+      <address>Mall Pumay, Av. 5 de Abril 33, Maipú.<br>Metro Plaza de Maipú.</address>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Av.+5+de+Abril+33%2C+Maip%C3%BA%2C+Chile" target="_blank" rel="noopener">Abrir en el mapa</a>
+        <a class="boton linea" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Pedir un envío</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="dentro">
+    <div><h2>Happy Day</h2><p>Juguetería y paquetería en Mall Pumay, Maipú.</p></div>
+    <div><h2>Visítanos</h2><a href="#visita">Local 18 y módulo</a></div>
+    <div><h2>Escríbenos</h2><a href="https://www.instagram.com/happy.dayspa/" target="_blank" rel="noopener">@happy.dayspa en Instagram</a></div>
+  </div>
+</footer>
+
+<dialog id="dialogo" aria-labelledby="ficha-nombre">
+  <button class="cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="ficha">
+    <img alt="">
+    <div>
+      <h2 id="ficha-nombre"></h2>
+      <p>Copiamos esta pregunta y abrimos el chat de Instagram. Ahí solo tienes que pegarla.</p>
+      <blockquote></blockquote>
+      <a class="boton" id="copiar" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Copiar y abrir el chat</a>
+      <p role="status" id="aviso"></p>
+      <a id="publicacion" target="_blank" rel="noopener">Ver la publicación</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// [foto, nombre, tipo, personaje, código de la publicación en Instagram]
+const PRODUCTOS = [
+  [6, "Stitch y Angel con patito", "Peluches", "Stitch", "DdmKs9pR614"],
+  [37, "Kuromi con vestido", "Peluches", "Sanrio", "DF9E4dTxhcw"],
+  [15, "Figuras de One Piece", "Figuras y bloques", "One Piece", "DZtPirbkeT_"],
+  [4, "Llaveros Chicas Superpoderosas", "Llaveros", "", "DduZFuaAfoC"],
+  [3, "Mantequilla y chocolate con cera", "Squishy", "", "Dd-PTM2xxuT"],
+  [38, "Cinnamoroll con corazón", "Peluches", "Sanrio", "DF9EoTDxR9U"],
+  [39, "Estuche Snoopy", "Escolar", "Snoopy", "DFybK7DR3uU"],
+  [8, "Luffy de microbloques", "Figuras y bloques", "One Piece", "DbmFxHrRgCt"],
+  [35, "Eevee", "Peluches", "Pokémon", "DJAu5QPRZsK"],
+  [51, "My Melody con frutilla", "Peluches", "Sanrio", "C6NVRqRNWkP"],
+  [25, "Goku y Krillin repartiendo leche", "Figuras y bloques", "Dragon Ball", "DQ4VwsEkYqM"],
+  [36, "Vaso térmico Stitch", "Regalos", "Stitch", "DIz8KTgR4XH"],
+  [2, "Luffy, Zoro y Chopper", "Peluches", "One Piece", "DehLi1lxLcX"],
+  [16, "Pikachu, Squirtle y Charmander", "Figuras y bloques", "Pokémon", "DZqZrgmEc2P"],
+  [7, "Gatos gigantes", "Peluches", "", "DdFN0jnhYZn"],
+  [50, "Kuromi frutilla", "Peluches", "Sanrio", "C6NYTfstTAl"],
+  [26, "Luffy en aventura", "Figuras y bloques", "One Piece", "DQu_97-kdRj"],
+  [41, "Set escolar Paw Patrol", "Escolar", "", "DFyZEuPxyWi"],
+  [12, "Dumpling squishy", "Squishy", "", "DbWgUgexUi5"],
+  [49, "Pompompurin", "Peluches", "Sanrio", "C6NZGq5N2Px"],
+  [1, "Monito Punch", "Peluches", "", "DesGHHEBvnA"],
+  [52, "Charizard Flame & Flight", "Figuras y bloques", "Pokémon", "C6NQcFWNS_O"],
+  [0, "Agenda Snoopy", "Escolar", "Snoopy", "DfQS6muhB8k"],
+  [14, "Sonic", "Peluches", "", "DbHfaRnRceC"],
+  [5, "Barco de One Piece con agua", "Figuras y bloques", "One Piece", "Ddo-PW8yu_3"],
+  [27, "Totoro", "Peluches", "", "DQp-rELEfD0"],
+  [40, "Estuche Stitch", "Escolar", "Stitch", "DFya6BCRVv4"],
+  [22, "Paletas de Pikachu y Stitch", "Regalos", "Pokémon", "DRTAImzEfI_"],
+  [28, "Goku Super Saiyan", "Figuras y bloques", "Dragon Ball", "DQmifxzEb4d"],
+  [34, "Snoopy Love", "Peluches", "Snoopy", "DQHnH3-jdOE"],
+  [9, "Squishy de mantequilla", "Squishy", "", "Dbgn-EBRwuI"],
+  [30, "Portacredenciales", "Llaveros", "", "DQXwZ6GEUzn"],
+  [29, "Rengoku de Demon Slayer", "Peluches", "", "DQaFUvOkd1E"],
+  [42, "Set escolar Spider-Man", "Escolar", "", "DFyY56wxDP8"],
+  [32, "Chopper", "Peluches", "One Piece", "DQSu6qBkUGJ"],
+  [53, "Set Pokémon con pokébola", "Figuras y bloques", "Pokémon", "C6NPHiKtWDd"],
+  [31, "Vaquita", "Peluches", "", "DQVPhLekYDW"],
+  [20, "Vaso Popcorn", "Regalos", "", "DRukj8XES4b"],
+  [43, "Set escolar Stitch", "Escolar", "Stitch", "DFyYvfdR_MT"],
+  [10, "Squishy de queso", "Squishy", "", "DbYraucRj7O"],
+  [24, "Gatito kawaii", "Peluches", "", "DQ-Mr5MEQFK"],
+  [46, "Lámparas luna Sanrio", "Regalos", "Sanrio", "C8acIMzR2W2"],
+  [18, "Donkey Kong", "Figuras y bloques", "", "DYF--Tkxwxb"],
+  [21, "Estuche Snoopy holográfico", "Escolar", "Snoopy", "DRVqIYxEfEl"],
+  [48, "Minifiguras Hello Kitty", "Figuras y bloques", "Sanrio", "C8TEUattNmR"],
+  [44, "Set escolar Bluey", "Escolar", "", "DFyYcZ6xAsP"],
+  [47, "Set de cepillo My Melody", "Regalos", "Sanrio", "C8TGK01Niq5"],
+].map(([foto, nombre, tipo, personaje, post]) => ({ foto, nombre, tipo, personaje, post }));
+
+// Fotos sin recorte limpio: se muestran completas en vez de sobre fondo blanco
+const ENTERAS = new Set([0, 1, 2, 3, 5, 7, 9, 10, 12, 14, 18, 27, 30, 31, 46, 47, 48, 52, 53]);
+const ELEGIDOS = [6, 37, 34, 8, 38, 35, 32, 49];
+
+// Peluches dentro de la máquina: [foto, izquierda %, abajo %, alto %, giro]
+const PREMIOS = [
+  [24, 1, 27, 41, -6], [35, 19, 29, 42, 4], [29, 39, 30, 40, -3], [8, 60, 29, 41, 3], [7, 82, 24, 47, 8],
+  [37, 7, 9, 43, -4], [6, 28, 10, 38, 2], [34, 54, 10, 41, -3], [32, 74, 10, 37, 6],
+  [38, -3, -5, 33, -5], [50, 22, -6, 35, 5], [49, 46, -6, 34, -4], [51, 70, -5, 33, 4],
+];
+
+const $ = (s, en = document) => en.querySelector(s);
+const crear = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
+
+/* Productos */
+function tarjeta(p) {
+  const entera = ENTERAS.has(p.foto);
+  return crear("li", { className: "producto" }, crear("button", { onclick: e => abrir(p, e.currentTarget) },
+    crear("img", { src: `img/${entera ? "p" : "c"}${p.foto}.webp`, alt: "", loading: "lazy", className: entera ? "entera" : "" }),
+    crear("span", { className: "nombre", textContent: p.nombre }),
+    crear("span", { className: "detalle", textContent: p.personaje || p.tipo }),
+    crear("span", { className: "pedir", textContent: "Preguntar" })));
+}
+$("#elegidos").append(...ELEGIDOS.map(f => tarjeta(PRODUCTOS.find(p => p.foto === f))));
+for (const p of PRODUCTOS) $("#todos").append(p.tarjeta = tarjeta(p));
+for (const b of document.querySelectorAll("[data-ir]")) b.onclick = () => $("#elegidos").scrollBy({ left: b.dataset.ir * $("#elegidos").clientWidth, behavior: quieto ? "auto" : "smooth" });
+
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PRIMEROS = 12;
+function filtrar(campo, valor, completo = !!campo) {
+  const enPantalla = c => c.bottom > 0 && c.top < innerHeight;
+  const antes = new Map(PRODUCTOS.filter(p => !p.tarjeta.hidden).map(p => [p, p.tarjeta.getBoundingClientRect()]));
+  const van = PRODUCTOS.filter(p => !campo || p[campo] === valor);
+  for (const p of PRODUCTOS) p.tarjeta.hidden = !van.includes(p) || (!completo && van.indexOf(p) >= PRIMEROS);
+  for (const b of document.querySelectorAll("#filtros button")) b.ariaPressed = String(b.campo === campo && b.valor === valor);
+  $("#mas").hidden = completo;
+  $("#mas").textContent = `Ver los ${van.length} productos`;
+  $("#conteo").textContent = `${van.length} productos`;
+  if (quieto) return;
+  // Las tarjetas que siguen se deslizan a su nuevo lugar; las nuevas aparecen
+  for (const p of van) {
+    const b = p.tarjeta.getBoundingClientRect(), a = antes.get(p);
+    if (!b.width || !enPantalla(b)) continue;
+    p.tarjeta.animate(a && enPantalla(a) ? { transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px)`, "none"] } : { opacity: [0, 1], transform: ["scale(.85)", "none"] },
+      { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
+  }
+}
+$("#mas").onclick = () => { filtrar("", "", true); PRODUCTOS[PRIMEROS].tarjeta.firstChild.focus(); };
+for (const [titulo, campo] of [["Por tipo", "tipo"], ["Por personaje", "personaje"]]) {
+  const valores = [...new Set(PRODUCTOS.map(p => p[campo]).filter(Boolean))];
+  const boton = (texto, c, v) => Object.assign(crear("button", { textContent: texto, onclick: () => filtrar(c, v) }), { campo: c, valor: v });
+  $("#filtros").append(crear("div", { className: "grupo", role: "group", ariaLabel: titulo }, ...(campo === "tipo" ? [boton("Todo", "", "")] : []), ...valores.map(v => boton(v, campo, v))));
+}
+for (const a of document.querySelectorAll("a[data-campo]")) a.addEventListener("click", () => filtrar(a.dataset.campo, a.dataset.valor || "", true));
+
+/* Ficha */
+const dialogo = $("#dialogo");
+function abrir(p, origen) {
+  // Mientras carga la foto se ve la imagen que ya estaba en pantalla
+  const previa = origen && $("img", origen);
+  $(".ficha > img").style.backgroundImage = previa ? `url(${previa.src})` : "";
+  $(".ficha > img").removeAttribute("src");
+  $(".ficha > img").src = `img/p${p.foto}.webp`;
+  $(".ficha > img").alt = p.nombre;
+  $("#ficha-nombre").textContent = p.nombre;
+  $("blockquote", dialogo).textContent = `Hola, ¿tienen disponible "${p.nombre}"? ¿Qué precio tiene?`;
+  $("#publicacion").href = `https://www.instagram.com/p/${p.post}/`;
+  $("#aviso").textContent = "";
+  dialogo.showModal();
+  if (quieto || !origen) return;
+  // La ficha crece desde lo que se tocó
+  const a = origen.getBoundingClientRect(), b = dialogo.getBoundingClientRect();
+  const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
+  dialogo.animate({ transform: [`translate(${dx}px, ${dy}px) scale(${Math.min(.6, a.width / b.width)})`, "none"], opacity: [0, 1] }, { duration: 340, easing: "cubic-bezier(.2, .9, .25, 1)" });
+}
+$(".cerrar").onclick = () => dialogo.close();
+dialogo.onclick = e => { if (e.target === dialogo) dialogo.close(); };
+$("#copiar").onclick = () => navigator.clipboard?.writeText($("blockquote", dialogo).textContent)
+  .then(() => $("#aviso").textContent = "Pregunta copiada. Pégala en el chat.",
+        () => $("#aviso").textContent = "No se pudo copiar. Escribe la pregunta en el chat.");
+
+
+/* Máquina de garra */
+const maquina = $("#maquina"), vidrio = $("#vidrio"), garra = $("#garra"), cable = $("#cable"), resultado = $("#resultado");
+const REPOSO = 26;
+let x = 50, ultimo = null;
+const premios = PREMIOS.map(([foto, izq, abajo, alto, giro], i) => {
+  const p = PRODUCTOS.find(p => p.foto === foto);
+  const img = crear("img", { src: `img/r${foto}.webp`, alt: "", draggable: false });
+  const el = crear("button", { className: "premio", ariaLabel: `Sacar ${p.nombre}`, onclick: () => sacar(el) }, img);
+  el.style.cssText = `left:${izq}%;bottom:${abajo}%;height:${alto}%;rotate:${giro}deg;z-index:${i + 1};--i:${i}`;
+  el.producto = p;
+  vidrio.insertBefore(el, garra);
+  return el;
+});
+const centro = el => (el.offsetLeft + el.offsetWidth / 2) / vidrio.clientWidth * 100;
+async function animar(el, hasta, ms) {
+  if (!quieto) await el.animate(hasta, { duration: ms, easing: "cubic-bezier(.45,0,.35,1)" }).finished;
+  Object.assign(el.style, hasta);
+}
+function ocupar(si) {
+  maquina.classList.toggle("ocupada", si);
+  for (const b of document.querySelectorAll(".mandos button")) b.disabled = si;
+}
+function balancear(d, ms) {
+  if (!quieto) $("svg", garra).animate({ rotate: ["0deg", `${Math.sign(d) * 9}deg`, `${Math.sign(d) * -6}deg`, "0deg"] }, { duration: ms + 350, easing: "ease-in-out" });
+}
+function festejar() {
+  if (quieto) return;
+  for (let i = 0; i < 28; i++) {
+    const c = crear("i", { className: "papel" }), g = Math.random() * Math.PI * 2, d = 90 + Math.random() * 170;
+    c.style.background = ["#C4161C", "#D9A441", "#14264B", "#F4AEBD", "#0F5B46"][i % 5];
+    resultado.append(c);
+    c.animate({ transform: ["none", `translate(${Math.cos(g) * d}px, ${Math.sin(g) * d - 50}px) rotate(300deg)`, `translate(${Math.cos(g) * d * 1.15}px, ${Math.sin(g) * d + 190}px) rotate(700deg)`], opacity: [1, 1, 0] },
+      { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.15, .7, .5, 1)" }).onfinish = () => c.remove();
+  }
+}
+async function sacar(el) {
+  if (maquina.classList.contains("ocupada")) return;
+  ocupar(true);
+  ultimo = el;
+  $("#letrero").classList.add("luces");
+  const destino = Math.min(92, Math.max(8, centro(el)));
+  const viaje = 120 + Math.abs(destino - x) * 11;
+  balancear(destino - x, viaje);
+  await animar(garra, { left: destino + "%" }, viaje);
+  x = destino;
+  const baja = Math.max(REPOSO, el.offsetTop - garra.offsetWidth * .35);
+  await animar(cable, { height: baja + "px" }, 650);
+  garra.classList.add("cerrada");
+  if (!quieto) await new Promise(r => setTimeout(r, 260));
+  el.style.zIndex = 20;
+  await Promise.all([animar(cable, { height: REPOSO + "px" }, 800), animar(el, { translate: `0 ${REPOSO - baja}px` }, 800)]);
+  $("img", resultado).src = $("img", el).src;
+  $("h3", resultado).textContent = el.producto.nombre;
+  resultado.hidden = false;
+  $("#letrero").classList.remove("luces");
+  festejar();
+  $("h3", resultado).focus({ preventScroll: true });
+}
+function soltar() {
+  for (const c of resultado.querySelectorAll(".papel")) c.remove();
+  resultado.hidden = true;
+  garra.classList.remove("cerrada");
+  ultimo.style.translate = "";
+  ultimo.style.zIndex = premios.indexOf(ultimo) + 1;
+  ocupar(false);
+}
+$("#otra").onclick = () => { soltar(); $("#bajar").focus({ preventScroll: true }); };
+$("#preguntar").onclick = e => abrir(ultimo.producto, e.currentTarget);
+$("#bajar").onclick = () => sacar(premios.filter(p => p !== ultimo).reduce((a, b) => Math.abs(centro(b) - x) < Math.abs(centro(a) - x) ? b : a));
+for (const b of document.querySelectorAll("[data-paso]")) b.onclick = () => {
+  x = Math.min(92, Math.max(8, x + b.dataset.paso * 12));
+  balancear(b.dataset.paso, 180);
+  animar(garra, { left: x + "%" }, 180);
+};
+
+/* Portada: los peluches caen al escenario y saltan al tocarlos */
+const escena = $("#escena"), munecos = [...document.querySelectorAll(".muneco")];
+const SALTO = { transform: ["none", "scale(1.08, .9)", "translateY(-15%) scale(.96, 1.05)", "none", "scale(1.05, .95)", "none"], offset: [0, .16, .45, .74, .86, 1] };
+const saltar = m => { const i = $("img", m); if (!quieto && !i.getAnimations().length) i.animate(SALTO, { duration: 620, easing: "ease-out" }); };
+for (const m of munecos) {
+  m.onpointerenter = e => { if (e.pointerType === "mouse") saltar(m); };
+  m.onclick = () => abrir(PRODUCTOS.find(p => p.foto === +m.dataset.foto), m);
+}
+if (!quieto) {
+  // Se espera a las fotos (o 1,5 s) para que caigan todos juntos
+  Promise.race([Promise.allSettled([...escena.querySelectorAll("img")].map(i => i.decode())), new Promise(r => setTimeout(r, 1500))]).then(() => {
+    munecos.forEach((m, i) => setTimeout(() => {
+      m.classList.add("puesto");
+      $("img", m).animate({ transform: ["translateY(-260%)", "none", "scale(1.12, .84)", "scale(.97, 1.04)", "none"], offset: [0, .55, .7, .86, 1] }, { duration: 680, easing: "ease-in" });
+    }, i * 75));
+    let quedan = 4;
+    const reloj = setInterval(() => { saltar(munecos[Math.floor(Math.random() * munecos.length)]); if (!--quedan) clearInterval(reloj); }, 2600);
+  });
+  $(".portada").addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    escena.style.setProperty("--mx", (e.clientX / innerWidth * 2 - 1).toFixed(3));
+    escena.style.setProperty("--my", (e.clientY / innerHeight * 2 - 1).toFixed(3));
+  });
+}
+
+/* Lo que se anima al entrar en pantalla */
+const ojo = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("visto"); ojo.unobserve(e.target); } }, { threshold: .3 });
+for (const e of document.querySelectorAll("[data-ver]")) ojo.observe(e);
+
+/* Comecocos del menú */
+const pista = $("#pista");
+let antesY = scrollY, parar;
+function avanzar() {
+  pista.style.setProperty("--p", Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+  if (scrollY !== antesY) pista.classList.toggle("atras", scrollY < antesY);
+  antesY = scrollY;
+}
+addEventListener("scroll", () => { avanzar(); pista.classList.add("come"); clearTimeout(parar); parar = setTimeout(() => pista.classList.remove("come"), 160); }, { passive: true });
+
+filtrar("", "");
+avanzar();
+</script>
+</body>
+</html>
