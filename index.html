@@ -6,6 +6,14 @@
 <title>Happy Day | Juguetería en Maipú: peluches, figuras y coleccionables</title>
 <meta name="description" content="Juguetería en Mall Pumay, Maipú. Peluches, figuras, llaveros, squishy y mochilas de Stitch, Sanrio, One Piece, Pokémon y Snoopy. Envíos a todo Chile.">
 <meta name="theme-color" content="#C4161C">
+<link rel="canonical" href="https://impulsestudiocl.github.io/happyday-/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Happy Day, juguetería en Maipú">
+<meta property="og:description" content="Peluches, figuras, llaveros y coleccionables en Mall Pumay. Envíos a todo Chile.">
+<meta property="og:url" content="https://impulsestudiocl.github.io/happyday-/">
+<meta property="og:image" content="https://impulsestudiocl.github.io/happyday-/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.webp">
 <link rel="preload" href="img/escenario.webp" as="image">
 <link rel="preload" href="fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
@@ -217,9 +225,32 @@ section.portada { padding: 0; }
 
 .mapa { display: block; width: 100%; height: clamp(300px, 46vh, 460px); border: 0; background: #E6E6E2; }
 
+/* Contacto */
+.contacto { background: var(--celeste); padding-bottom: 0; }
+.contacto .dentro { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
+.contacto .titulo { text-align: left; color: var(--marino); }
+.contacto .lado { align-self: stretch; display: flex; flex-direction: column; gap: 1rem; }
+.contacto .lado > p { max-width: 38ch; font-size: 1.1rem; }
+.contacto .lado img { width: min(62%, 270px); margin: auto auto 0; }
+.formulario { background: #fff; padding: clamp(1.2rem, 3vw, 2.2rem); margin-bottom: clamp(2.8rem, 5.5vw, 4.5rem); }
+.campo { display: grid; gap: .3rem; margin-bottom: 1rem; font-weight: 600; }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; border: 1.5px solid #888; border-radius: 0; background: #fff; color: #000; font: 400 1.0625rem/1.4 Jost, sans-serif; }
+.campo textarea { min-height: 7.5rem; resize: vertical; }
+.campo :focus-visible { outline-offset: 0; }
+.nota { font-size: .98rem; color: var(--gris); }
+.formulario .boton { width: 100%; }
+.formulario h3 { font-size: 1.4rem; line-height: 1.2; margin-bottom: .6rem; }
+.formulario h3:focus { outline: none; }
+.formulario .acciones .boton { flex: 1 1 14rem; width: auto; }
+.carta { margin: 1rem 0; border: 1.5px solid #bbb; }
+.carta summary { padding: .8rem 1rem; font-weight: 600; cursor: pointer; }
+.carta div { padding: 0 1rem 1rem; white-space: pre-line; }
+.campos { margin-top: 1.3rem; }
+.agotado { color: var(--rojo); font-weight: 600; }
+
 /* Pie */
 .pie { background: #000; color: #fff; padding-block: 3.2rem 2.4rem; }
-.pie .dentro { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.pie .dentro { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
 .pie h2 { color: var(--oro); font-size: 1.1rem; font-weight: 500; text-transform: uppercase; margin-bottom: .8rem; }
 .pie a { display: inline-block; padding: .3rem 0; text-decoration: none; }
 .pie a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -233,6 +264,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .ficha > div { padding: 3.6rem 1.8rem 1.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .ficha h2 { font-size: 1.6rem; line-height: 1.2; text-transform: uppercase; }
 .ficha blockquote { padding: .8rem 1rem; background: #F5F5F3; border-left: 4px solid var(--rojo); }
+.boton:disabled { opacity: .55; cursor: default; }
 .compra { display: grid; gap: .6rem; justify-items: stretch; }
 /* Bolsa y Webpay de prueba */
 .bolsa { padding: 1.4rem 1.5rem 1.6rem; }
@@ -343,6 +375,9 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .pasos li::before { width: 3.1rem; height: 3.1rem; font-size: 1.5rem; line-height: 3.1rem; }
   .pasos h3 { font-size: 1.3rem; }
   .toldo i { zoom: .72; }
+  .contacto .dentro { grid-template-columns: minmax(0, 1fr); }
+  .contacto .lado img { display: none; }
+  .contacto .formulario { margin-bottom: 2.4rem; }
   .visita .dentro, .pie .dentro { grid-template-columns: minmax(0, 1fr); }
   .visita .local { min-height: 0; height: min(68vw, 460px); }
   .visita .texto { padding-block: 1.8rem 2.2rem; }
@@ -360,7 +395,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .ficha > div { padding: 1.1rem 1.2rem calc(1rem + env(safe-area-inset-bottom)); gap: .75rem; }
   .ficha h2 { font-size: 1.4rem; }
   .compra { width: 100%; position: sticky; bottom: 0; padding-block: .3rem .5rem; background: #fff; }
-  #publicacion { align-self: center; padding: .5rem; }
+  .extra { align-self: center; padding: .4rem; }
   #aviso:empty { display: none; }
 }
 @media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
@@ -420,6 +455,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
     <li><a href="#catalogo" data-campo="tipo" data-valor="Regalos">Regalos</a></li>
     <li><a href="#garra-juego">Juega a la garra</a></li>
     <li><a href="#visita">Tiendas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
   </ul>
   <button class="abrir-bolsa" id="abrir-bolsa" aria-label="Abrir la bolsa" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b id="cuenta" hidden></b></button>
   <div class="pista" id="pista" aria-hidden="true"><i></i></div>
@@ -553,6 +589,27 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   </div>
 </section>
 
+<section class="contacto" id="contacto">
+  <div class="dentro">
+    <div class="lado">
+      <h2 class="titulo">Escríbenos</h2>
+      <p>Pregunta por un producto, por un envío o cuéntanos qué andas buscando.</p>
+      <div class="acciones" id="canales"><a class="boton negro" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Instagram</a></div>
+      <img src="img/c35.webp" alt="" loading="lazy">
+    </div>
+    <div class="formulario" id="formulario">
+      <form id="contacto-form">
+        <label class="campo">Nombre<input name="nombre" autocomplete="name" maxlength="80" required></label>
+        <label class="campo">Correo<input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+        <label class="campo">Motivo<select name="motivo"><option>Precio y stock</option><option>Envíos</option><option>Busco un producto</option><option>Otro</option></select></label>
+        <label class="campo">Mensaje<textarea name="mensaje" maxlength="1000" required></textarea></label>
+        <button class="boton">Enviar mensaje</button>
+        <p class="nota" style="margin-top:.9rem">Formulario de prueba: lo que escribas queda solo en este navegador.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="visita" id="visita">
   <div class="toldo" data-ver aria-hidden="true"><i></i></div>
   <div class="dentro">
@@ -578,7 +635,8 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   <div class="dentro">
     <div><h2>Happy Day</h2><p>Juguetería y paquetería en Mall Pumay, Maipú.</p></div>
     <div><h2>Visítanos</h2><a href="#visita">Local 18 y módulo</a></div>
-    <div><h2>Escríbenos</h2><a href="https://www.instagram.com/happy.dayspa/" target="_blank" rel="noopener">@happy.dayspa en Instagram</a></div>
+    <div><h2>Escríbenos</h2><a href="https://www.instagram.com/happy.dayspa/" target="_blank" rel="noopener">@happy.dayspa en Instagram</a><br><a href="#contacto">Formulario de contacto</a></div>
+    <div><h2>Demostración</h2><a href="panel.html">Panel de la tienda</a></div>
   </div>
 </footer>
 
@@ -600,9 +658,11 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
       <div class="compra">
         <a class="boton" id="copiar" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Copiar y abrir el chat</a>
         <button class="boton linea" id="agregar">Agregar a la bolsa</button>
+        <a class="boton linea" id="por-whatsapp" target="_blank" rel="noopener" hidden>Preguntar por WhatsApp</a>
       </div>
       <p role="status" id="aviso"></p>
-      <a id="publicacion" target="_blank" rel="noopener">Ver la publicación</a>
+      <a class="extra" id="compartir" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <a class="extra" id="publicacion" target="_blank" rel="noopener">Ver la publicación</a>
     </div>
   </div>
 </dialog>
@@ -613,60 +673,10 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 </dialog>
 <p class="saltar" role="status" id="dicho"></p>
 
+<script src="tienda.js"></script>
 <script>
-// [foto, nombre, tipo, personaje, código de la publicación en Instagram]
-const PRODUCTOS = [
-  [6, "Stitch y Angel con patito", "Peluches", "Stitch", "DdmKs9pR614"],
-  [37, "Kuromi con vestido", "Peluches", "Sanrio", "DF9E4dTxhcw"],
-  [15, "Figuras de One Piece", "Figuras y bloques", "One Piece", "DZtPirbkeT_"],
-  [4, "Llaveros Chicas Superpoderosas", "Llaveros", "", "DduZFuaAfoC"],
-  [3, "Mantequilla y chocolate con cera", "Squishy", "", "Dd-PTM2xxuT"],
-  [38, "Cinnamoroll con corazón", "Peluches", "Sanrio", "DF9EoTDxR9U"],
-  [39, "Estuche Snoopy", "Escolar", "Snoopy", "DFybK7DR3uU"],
-  [8, "Luffy de microbloques", "Figuras y bloques", "One Piece", "DbmFxHrRgCt"],
-  [35, "Eevee", "Peluches", "Pokémon", "DJAu5QPRZsK"],
-  [51, "My Melody con frutilla", "Peluches", "Sanrio", "C6NVRqRNWkP"],
-  [25, "Goku y Krillin repartiendo leche", "Figuras y bloques", "Dragon Ball", "DQ4VwsEkYqM"],
-  [36, "Vaso térmico Stitch", "Regalos", "Stitch", "DIz8KTgR4XH"],
-  [2, "Luffy, Zoro y Chopper", "Peluches", "One Piece", "DehLi1lxLcX"],
-  [16, "Pikachu, Squirtle y Charmander", "Figuras y bloques", "Pokémon", "DZqZrgmEc2P"],
-  [7, "Gatos gigantes", "Peluches", "", "DdFN0jnhYZn"],
-  [50, "Kuromi frutilla", "Peluches", "Sanrio", "C6NYTfstTAl"],
-  [26, "Luffy en aventura", "Figuras y bloques", "One Piece", "DQu_97-kdRj"],
-  [41, "Set escolar Paw Patrol", "Escolar", "", "DFyZEuPxyWi"],
-  [12, "Dumpling squishy", "Squishy", "", "DbWgUgexUi5"],
-  [49, "Pompompurin", "Peluches", "Sanrio", "C6NZGq5N2Px"],
-  [1, "Monito Punch", "Peluches", "", "DesGHHEBvnA"],
-  [52, "Charizard Flame & Flight", "Figuras y bloques", "Pokémon", "C6NQcFWNS_O"],
-  [0, "Agenda Snoopy", "Escolar", "Snoopy", "DfQS6muhB8k"],
-  [14, "Sonic", "Peluches", "", "DbHfaRnRceC"],
-  [5, "Barco de One Piece con agua", "Figuras y bloques", "One Piece", "Ddo-PW8yu_3"],
-  [27, "Totoro", "Peluches", "", "DQp-rELEfD0"],
-  [40, "Estuche Stitch", "Escolar", "Stitch", "DFya6BCRVv4"],
-  [22, "Paletas de Pikachu y Stitch", "Regalos", "Pokémon", "DRTAImzEfI_"],
-  [28, "Goku Super Saiyan", "Figuras y bloques", "Dragon Ball", "DQmifxzEb4d"],
-  [34, "Snoopy Love", "Peluches", "Snoopy", "DQHnH3-jdOE"],
-  [9, "Squishy de mantequilla", "Squishy", "", "Dbgn-EBRwuI"],
-  [30, "Portacredenciales", "Llaveros", "", "DQXwZ6GEUzn"],
-  [29, "Rengoku de Demon Slayer", "Peluches", "", "DQaFUvOkd1E"],
-  [42, "Set escolar Spider-Man", "Escolar", "", "DFyY56wxDP8"],
-  [32, "Chopper", "Peluches", "One Piece", "DQSu6qBkUGJ"],
-  [53, "Set Pokémon con pokébola", "Figuras y bloques", "Pokémon", "C6NPHiKtWDd"],
-  [31, "Vaquita", "Peluches", "", "DQVPhLekYDW"],
-  [20, "Vaso Popcorn", "Regalos", "", "DRukj8XES4b"],
-  [43, "Set escolar Stitch", "Escolar", "Stitch", "DFyYvfdR_MT"],
-  [10, "Squishy de queso", "Squishy", "", "DbYraucRj7O"],
-  [24, "Gatito kawaii", "Peluches", "", "DQ-Mr5MEQFK"],
-  [46, "Lámparas luna Sanrio", "Regalos", "Sanrio", "C8acIMzR2W2"],
-  [18, "Donkey Kong", "Figuras y bloques", "", "DYF--Tkxwxb"],
-  [21, "Estuche Snoopy holográfico", "Escolar", "Snoopy", "DRVqIYxEfEl"],
-  [48, "Minifiguras Hello Kitty", "Figuras y bloques", "Sanrio", "C8TEUattNmR"],
-  [44, "Set escolar Bluey", "Escolar", "", "DFyYcZ6xAsP"],
-  [47, "Set de cepillo My Melody", "Regalos", "Sanrio", "C8TGK01Niq5"],
-].map(([foto, nombre, tipo, personaje, post]) => ({ foto, nombre, tipo, personaje, post }));
-
-// Fotos sin recorte limpio: se muestran completas en vez de sobre fondo blanco
-const ENTERAS = new Set([0, 1, 2, 3, 5, 7, 9, 10, 12, 14, 18, 27, 30, 31, 46, 47, 48, 52, 53]);
+const TODOS = catalogo(), PRODUCTOS = TODOS.filter(p => p.estado !== "Oculto");
+const A = ajustes();
 const ELEGIDOS = [6, 37, 34, 8, 38, 35, 32, 49];
 
 // Peluches dentro de la máquina: [foto, izquierda %, abajo %, alto %, giro]
@@ -676,19 +686,17 @@ const PREMIOS = [
   [38, -3, -5, 33, -5], [50, 22, -6, 35, 5], [49, 46, -6, 34, -4], [51, 70, -5, 33, 4],
 ];
 
-const $ = (s, en = document) => en.querySelector(s);
-const crear = (tag, props = {}, ...hijos) => { const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; };
 
 /* Productos */
 function tarjeta(p) {
-  const entera = ENTERAS.has(p.foto);
+  const entera = p.imagen || ENTERAS.has(p.foto);
   return crear("li", { className: "producto" }, crear("button", { onclick: e => abrir(p, e.currentTarget) },
-    crear("img", { src: `img/${entera ? "p" : "c"}${p.foto}.webp`, alt: "", loading: "lazy", className: entera ? "entera" : "" }),
+    crear("img", { src: foto(p), alt: "", loading: "lazy", className: entera ? "entera" : "" }),
     crear("span", { className: "nombre", textContent: p.nombre }),
-    crear("span", { className: "detalle", textContent: p.personaje || p.tipo }),
+    crear("span", { className: "detalle" }, p.personaje || p.tipo, ...(p.precio == null ? [] : [`, ${pesos(p.precio)}`]), ...(p.estado === "Agotado" ? [crear("span", { className: "agotado", textContent: " (agotado)" })] : [])),
     crear("span", { className: "pedir", textContent: "Preguntar" })));
 }
-$("#elegidos").append(...ELEGIDOS.map(f => tarjeta(PRODUCTOS.find(p => p.foto === f))));
+$("#elegidos").append(...ELEGIDOS.map(f => PRODUCTOS.find(p => p.foto === f)).filter(Boolean).map(tarjeta));
 for (const p of PRODUCTOS) $("#todos").append(p.tarjeta = tarjeta(p));
 for (const b of document.querySelectorAll("[data-ir]")) b.onclick = () => $("#elegidos").scrollBy({ left: b.dataset.ir * $("#elegidos").clientWidth, behavior: quieto ? "auto" : "smooth" });
 
@@ -719,7 +727,7 @@ function alInicio(boton) {
   const tope = $("#filtros").getBoundingClientRect().bottom, lista = $("#todos").getBoundingClientRect().top;
   if (lista < tope - 5) scrollBy({ top: lista - tope - 12, behavior: "instant" });
 }
-$("#mas").onclick = () => { filtrar("", "", true); PRODUCTOS[PRIMEROS].tarjeta.firstChild.focus(); };
+$("#mas").onclick = () => { filtrar("", "", true); PRODUCTOS[PRIMEROS]?.tarjeta.firstChild.focus(); };
 for (const [titulo, campo] of [["Por tipo", "tipo"], ["Por personaje", "personaje"]]) {
   const valores = [...new Set(PRODUCTOS.map(p => p[campo]).filter(Boolean))];
   const boton = (texto, c, v) => Object.assign(crear("button", { textContent: texto, onclick: e => { filtrar(c, v); alInicio(e.currentTarget); } }), { campo: c, valor: v });
@@ -736,11 +744,21 @@ function abrir(p, origen) {
   const previa = origen && $("img", origen);
   $(".ficha > img").style.backgroundImage = previa ? `url(${previa.src})` : "";
   $(".ficha > img").removeAttribute("src");
-  $(".ficha > img").src = `img/p${p.foto}.webp`;
+  $(".ficha > img").src = fotoGrande(p);
   $(".ficha > img").alt = p.nombre;
   $("#ficha-nombre").textContent = p.nombre;
   $("blockquote", dialogo).textContent = `Hola, ¿tienen disponible "${p.nombre}"? ¿Qué precio tiene?`;
+  $("#publicacion").hidden = !p.post;
   $("#publicacion").href = `https://www.instagram.com/p/${p.post}/`;
+  // Cada producto tiene su propio enlace, que abre esta ficha
+  const enlace = `${location.origin}${location.pathname}#producto-${p.foto}`;
+  $("#compartir").hidden = !!p.imagen;
+  $("#compartir").href = `https://wa.me/?text=${encodeURIComponent(`Mira este producto de Happy Day: ${p.nombre}\n${enlace}`)}`;
+  $("#por-whatsapp").hidden = !A.whatsapp;
+  $("#por-whatsapp").href = `https://wa.me/${A.whatsapp}?text=${encodeURIComponent($("blockquote", dialogo).textContent)}`;
+  $("#agregar").disabled = p.estado === "Agotado";
+  $("#agregar").textContent = p.estado === "Agotado" ? "Agotado por ahora" : "Agregar a la bolsa";
+  evento("view_item", { item_name: p.nombre });
   $("#aviso").textContent = "";
   dialogo.showModal();
   if (quieto || !origen) return;
@@ -758,20 +776,15 @@ $("#copiar").onclick = () => navigator.clipboard?.writeText($("blockquote", dial
 
 
 /* Bolsa y Webpay de prueba.
-   La tienda no publica precios: mientras un producto no esté en PRECIOS se usa el monto de prueba.
+   La tienda no publica precios: los productos sin precio usan el monto de prueba.
    Para cobrar de verdad, pagar() debe pedir la transacción a un servidor con la llave de Transbank;
    ese servidor calcula el total con sus propios precios y devuelve la dirección de Webpay. */
-const PRECIO_DE_PRUEBA = 1000;
-const PRECIOS = {}; // foto: precio en pesos
 const bolsa = $("#bolsa"), cuerpo = $("#bolsa-cuerpo"), abreBolsa = $("#abrir-bolsa");
-const pesos = n => "$" + n.toLocaleString("es-CL");
-const precio = p => PRECIOS[p.foto] ?? PRECIO_DE_PRUEBA;
-const foto = p => `img/${ENTERAS.has(p.foto) ? "p" : "c"}${p.foto}.webp`;
 let lleva = new Map(); // producto: cantidad
 try {
   for (const [f, n] of JSON.parse(localStorage.getItem("happyday:bolsa")) || []) {
     const p = PRODUCTOS.find(p => p.foto === f);
-    if (p && Number.isInteger(n) && n > 0) lleva.set(p, Math.min(n, 9));
+    if (p && p.estado !== "Agotado" && Number.isInteger(n) && n > 0) lleva.set(p, Math.min(n, 9));
   }
 } catch {}
 const suma = () => [...lleva].reduce((t, [p, n]) => t + precio(p) * n, 0);
@@ -803,6 +816,7 @@ const elegido = nombre => $(`[name=${nombre}]:checked`, cuerpo).value;
 const totalDe = n => crear("p", { className: "total" }, crear("span", { textContent: "Total de prueba" }), crear("b", { textContent: pesos(n) }));
 
 let entrega = "Retiro en Local 18";
+const comprador = { nombre: "", correo: "", direccion: "" };
 function verBolsa(error) {
   if (!lleva.size) return pantalla("Tu bolsa está vacía", parrafo("Abre un producto y toca “Agregar a la bolsa”."), crear("div", { className: "pila" }, boton("Ver productos", "boton", () => { bolsa.close(); $("#catalogo").scrollIntoView(); })));
   const filas = [...lleva].map(([p, n]) => {
@@ -815,25 +829,40 @@ function verBolsa(error) {
       crear("div", { className: "cantidad" }, mover(-1, "−", "Quitar uno de"), crear("span", { textContent: n }), mover(1, "+", "Agregar uno de")));
   });
   const recibe = opciones("entrega", "¿Cómo lo recibes?", ["Retiro en Local 18", "Retiro en el módulo", "Envío a domicilio"], entrega);
-  recibe.onchange = () => entrega = elegido("entrega");
+  recibe.onchange = () => { entrega = elegido("entrega"); direccion.hidden = $("input", direccion).disabled = !entrega.startsWith("Envío"); };
+  const campo = (texto, clave, props) => crear("label", { className: "campo" }, texto, crear("input", { value: comprador[clave], required: true, maxLength: 120, oninput: e => comprador[clave] = e.target.value, ...props }));
+  const direccion = campo("Dirección de envío", "direccion", { autocomplete: "street-address" });
+  direccion.hidden = $("input", direccion).disabled = !entrega.startsWith("Envío");
+  const datos = crear("form", { className: "campos", onsubmit: e => { e.preventDefault(); pagar(); } }, direccion,
+    campo("Nombre", "nombre", { autocomplete: "name" }), campo("Correo", "correo", { type: "email", autocomplete: "email" }),
+    parrafo("Puedes usar datos inventados: quedan solo en este navegador.", "nota"), totalDe(suma()), boton("Pagar con Webpay", "boton"));
   pantalla("Tu bolsa", ...(error ? [Object.assign(parrafo(error, "error"), { role: "alert" })] : []),
-    parrafo(`${AVISO} Cada producto figura a ${pesos(PRECIO_DE_PRUEBA)} mientras la tienda define los precios.`, "demo"),
-    crear("ul", {}, ...filas), recibe, totalDe(suma()), boton("Pagar con Webpay", "boton", pagar));
+    parrafo(`${AVISO} Los productos sin precio figuran a ${pesos(PRECIO_DE_PRUEBA)} mientras la tienda los define.`, "demo"),
+    crear("ul", {}, ...filas), recibe, datos);
+}
+/** El correo automático más reciente dirigido al cliente. */
+function carta() {
+  const c = leer("correos", []).find(c => c.para !== correoTienda());
+  return c ? crear("details", { className: "carta" }, crear("summary", { textContent: "Ver el correo que recibiría el cliente" }), crear("div", {}, crear("strong", { textContent: `${c.asunto}\n\n` }), c.cuerpo)) : "";
 }
 function pagar() {
-  const pedido = { orden: "HD" + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0"), total: suma(), entrega, lineas: [...lleva] };
+  const pedido = { orden: "HD" + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0"), total: suma(), entrega, direccion: entrega.startsWith("Envío") ? comprador.direccion.trim() : "", nombre: comprador.nombre.trim(), correo: comprador.correo.trim(),
+    lineas: [...lleva].map(([p, n]) => ({ nombre: p.nombre, n, precio: precio(p) })) };
   const enviar = async aprobado => {
     const medio = elegido("medio"), espera = crear("div", { className: "girando" });
     pantalla("Confirmando el pago", espera, parrafo("Un momento, no cierres esta ventana."));
     await new Promise(r => setTimeout(r, 1700));
     if (!bolsa.open || !espera.isConnected) return; // se cerró mientras esperaba
     if (!aprobado) return verBolsa("El pago fue rechazado y no se hizo ningún cobro. Puedes intentarlo de nuevo.");
+    registrarPedido({ ...pedido, medio });
+    evento("compra_de_prueba");
     lleva = new Map();
     guardar();
     const dato = (a, b) => [crear("dt", { textContent: a }), crear("dd", { textContent: b })];
     pantalla("¡Pago aprobado!", parrafo("Comprobante de prueba: no se cobró nada y la tienda no recibió este pedido.", "demo"),
-      crear("dl", { className: "recibo" }, ...dato("Orden", pedido.orden), ...dato("Fecha", new Date().toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" })), ...dato("Medio", `Webpay, ${medio.toLowerCase()}`), ...dato("Entrega", pedido.entrega), ...pedido.lineas.flatMap(([p, n]) => dato(p.nombre, `× ${n}`))),
-      totalDe(pedido.total), boton("Seguir mirando", "boton", () => bolsa.close()));
+      crear("dl", { className: "recibo" }, ...dato("Orden", pedido.orden), ...dato("Fecha", new Date().toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" })), ...dato("Medio", `Webpay, ${medio.toLowerCase()}`), ...dato("Entrega", pedido.entrega), ...pedido.lineas.flatMap(l => dato(l.nombre, `× ${l.n}`))),
+      totalDe(pedido.total), carta(),
+      crear("div", { className: "pila" }, boton("Seguir mirando", "boton", () => bolsa.close()), crear("a", { className: "boton linea", href: "panel.html#pedidos", textContent: "Ver el pedido en el panel" })));
   };
   pantalla("Webpay", parrafo(`Demostración. ${AVISO}`, "demo"), parrafo(`Orden ${pedido.orden} de Happy Day`), totalDe(pedido.total),
     opciones("medio", "Elige cómo pagar", ["Débito", "Crédito", "Prepago"], "Débito"),
@@ -851,6 +880,7 @@ bolsa.onclick = e => { if (e.target === bolsa) bolsa.close(); };
 $("#agregar").onclick = () => {
   const p = enFicha, a = $(".ficha > img").getBoundingClientRect();
   cambiar(p, 1);
+  evento("add_to_cart", { item_name: p.nombre });
   dialogo.close();
   $("#dicho").textContent = `${p.nombre} está en la bolsa`;
   if (quieto) return;
@@ -869,8 +899,8 @@ guardar();
 const maquina = $("#maquina"), vidrio = $("#vidrio"), garra = $("#garra"), cable = $("#cable"), resultado = $("#resultado");
 const REPOSO = 26;
 let x = 50, ultimo = null;
-const premios = PREMIOS.map(([foto, izq, abajo, alto, giro], i) => {
-  const p = PRODUCTOS.find(p => p.foto === foto);
+const premios = PREMIOS.filter(([f]) => PRODUCTOS.some(p => p.foto === f)).map(([foto, izq, abajo, alto, giro], i) => {
+  const p = TODOS.find(p => p.foto === foto);
   const img = crear("img", { src: `img/r${foto}.webp`, alt: "", draggable: false });
   const el = crear("button", { className: "premio", ariaLabel: `Sacar ${p.nombre}`, onclick: () => sacar(el) }, img);
   el.style.cssText = `left:${izq}%;bottom:${abajo}%;height:${alto}%;rotate:${giro}deg;z-index:${i + 1};--i:${i}`;
@@ -933,7 +963,7 @@ function soltar() {
 }
 $("#otra").onclick = () => { soltar(); $("#bajar").focus({ preventScroll: true }); };
 $("#preguntar").onclick = e => abrir(ultimo.producto, e.currentTarget);
-$("#bajar").onclick = () => sacar(premios.filter(p => p !== ultimo).reduce((a, b) => Math.abs(centro(b) - x) < Math.abs(centro(a) - x) ? b : a));
+$("#bajar").onclick = () => sacar((premios.length > 1 ? premios.filter(p => p !== ultimo) : premios).reduce((a, b) => Math.abs(centro(b) - x) < Math.abs(centro(a) - x) ? b : a));
 for (const b of document.querySelectorAll("[data-paso]")) b.onclick = () => {
   x = Math.min(92, Math.max(8, x + b.dataset.paso * 12));
   balancear(b.dataset.paso, 180);
@@ -941,7 +971,7 @@ for (const b of document.querySelectorAll("[data-paso]")) b.onclick = () => {
 };
 
 /* Portada: los peluches caen al escenario y saltan al tocarlos */
-const escena = $("#escena"), munecos = [...document.querySelectorAll(".muneco")];
+const escena = $("#escena"), munecos = [...document.querySelectorAll(".muneco")].filter(m => PRODUCTOS.some(p => p.foto === +m.dataset.foto) || m.remove());
 const SALTO = { transform: ["none", "scale(1.08, .9)", "translateY(-15%) scale(.96, 1.05)", "none", "scale(1.05, .95)", "none"], offset: [0, .16, .45, .74, .86, 1] };
 const saltar = m => { const i = $("img", m); if (!quieto && !i.getAnimations().length) i.animate(SALTO, { duration: 620, easing: "ease-out" }); };
 for (const m of munecos) {
@@ -979,8 +1009,43 @@ function avanzar() {
 }
 addEventListener("scroll", () => { avanzar(); pista.classList.add("come"); clearTimeout(parar); parar = setTimeout(() => pista.classList.remove("come"), 160); }, { passive: true });
 
+/* Contacto */
+if (A.whatsapp) $("#canales").prepend(crear("a", { className: "boton", href: `https://wa.me/${A.whatsapp}`, target: "_blank", rel: "noopener", textContent: "WhatsApp" }));
+const formulario = $("#contacto-form");
+formulario.onsubmit = e => {
+  e.preventDefault();
+  const v = Object.fromEntries([...new FormData(formulario)].map(([k, x]) => [k, x.trim()]));
+  sumar("mensajes", { ...v, fecha: Date.now() });
+  correoSimulado(v.correo, "Recibimos tu mensaje", `Hola ${v.nombre}:\n\nRecibimos tu mensaje en Happy Day y te responderemos por este correo.\n\nMotivo: ${v.motivo}\n${v.mensaje}`);
+  correoSimulado(correoTienda(), `Mensaje de ${v.nombre}: ${v.motivo}`, `${v.nombre} (${v.correo}) escribió:\n\n${v.mensaje}`);
+  evento("mensaje_de_prueba");
+  const titulo = crear("h3", { tabIndex: -1, textContent: "Así funcionaría el envío" }), aviso = Object.assign(parrafo("", "nota"), { role: "status" });
+  const copiar = crear("a", { className: "boton", href: "https://ig.me/m/happy.dayspa", target: "_blank", rel: "noopener", textContent: "Copiar y abrir Instagram" });
+  copiar.onclick = () => navigator.clipboard?.writeText(`Hola, soy ${v.nombre}. ${v.mensaje}`).then(() => aviso.textContent = "Mensaje copiado. Pégalo en el chat.", () => aviso.textContent = "No se pudo copiar. Escribe el mensaje en el chat.");
+  const hecho = crear("div", {}, titulo, parrafo("Es una prueba: la tienda no recibió este mensaje. Para que lo lea de verdad, envíalo por Instagram.", "demo"), carta(),
+    crear("div", { className: "acciones" }, copiar, boton("Escribir otro", "boton linea", () => { hecho.remove(); formulario.reset(); formulario.hidden = false; formulario.elements.nombre.focus(); })), aviso);
+  formulario.hidden = true;
+  $("#formulario").append(hecho);
+  titulo.focus({ preventScroll: true });
+  $("#formulario").scrollIntoView({ block: "nearest" });
+};
+
+/* Enlace directo a un producto */
+function abrirEnlace() {
+  const p = PRODUCTOS.find(p => `#producto-${p.foto}` === location.hash);
+  if (p && !dialogo.open) abrir(p);
+}
+addEventListener("hashchange", abrirEnlace);
+
+// Si el panel cambia el catálogo en otra pestaña, o se vuelve atrás desde él, la página se actualiza
+addEventListener("storage", e => { if (/^happyday:(cambios|nuevos|ajustes)$/.test(e.key)) location.reload(); });
+addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+
+conectarAnalytics();
+evento("visita");
 filtrar("", "");
 avanzar();
+abrirEnlace();
 </script>
 </body>
 </html>

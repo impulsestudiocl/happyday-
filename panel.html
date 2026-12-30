@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Panel de prueba | Happy Day</title>
+<link rel="icon" href="img/logo.webp">
+<style>
+@font-face { font-family: Jost; src: url(fonts/jost.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Alfa; src: url(fonts/alfa.woff2) format("woff2"); font-display: swap; }
+:root { --rojo: #C4161C; --oro: #D9A441; --marfil: #FFF1CF; --gris: #5A5454; --linea: #D8D8D3; --lado: clamp(1rem, 3vw, 2.4rem); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { font: 400 1.0625rem/1.5 Jost, system-ui, sans-serif; color: #000; background: #F5F5F3; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation; }
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.dentro { max-width: 1080px; margin: auto; padding-inline: var(--lado); }
+.cabecera { background: #fff; }
+.cabecera .dentro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+.cabecera strong { display: flex; align-items: center; gap: .7rem; font: 1.45rem/1.1 Alfa, serif; color: var(--rojo); }
+.cabecera img { width: 48px; height: 48px; border-radius: 50%; }
+.cabecera a { padding: .7rem 0; font-weight: 600; }
+.demo { background: var(--marfil); padding: .8rem 0; }
+.pestanas { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--linea); }
+.pestanas .dentro { display: flex; gap: 1.6rem; overflow-x: auto; scrollbar-width: none; }
+.pestanas a { padding: .85rem 0; white-space: nowrap; text-decoration: none; }
+.pestanas a[aria-current] { font-weight: 700; box-shadow: inset 0 -4px var(--rojo); }
+.pestanas a:focus-visible { outline-offset: -3px; }
+main { padding-block: 1.8rem 4rem; }
+h1 { font: clamp(1.7rem, 5vw, 2.3rem)/1.15 Alfa, serif; color: var(--rojo); }
+h1:focus { outline: none; }
+.tope { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: 1.2rem; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .5rem 1.3rem; background: var(--rojo); color: #fff; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #930D13; }
+.boton.linea { background: #fff; color: #000; box-shadow: inset 0 0 0 1.5px #555; }
+.boton.linea:hover { background: #000; color: #fff; }
+.vacio { background: #fff; padding: 2.2rem 1.3rem; text-align: center; }
+.vacio p { max-width: 46ch; margin: 0 auto 1.1rem; }
+.ficha { background: #fff; padding: 1.1rem 1.3rem; margin-bottom: .8rem; }
+.ficha header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .5rem; }
+.ficha h2 { font-size: 1.15rem; }
+.ficha time, .suave { color: var(--gris); }
+.texto { white-space: pre-line; overflow-wrap: anywhere; }
+.pedido { display: grid; grid-template-columns: 1fr 230px; gap: 1rem 2rem; }
+.campo { display: grid; align-content: start; gap: .3rem; font-weight: 600; margin-bottom: 1rem; }
+.campo input, .campo select { width: 100%; min-height: 46px; padding: .5rem .7rem; border: 1.5px solid #888; border-radius: 0; background: #fff; font-weight: 400; }
+.campo small { font-weight: 400; font-size: .95rem; color: var(--gris); }
+.buscar { flex: 1 1 14rem; max-width: 24rem; margin: 0; }
+.productos { background: #fff; }
+.productos button { display: grid; grid-template-columns: 58px minmax(0, 1fr) 7rem 7rem; gap: 1rem; align-items: center; width: 100%; padding: .55rem 1rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.productos button:hover { background: #FBFBF9; }
+.productos button:focus-visible { outline-offset: -3px; }
+.productos img { width: 58px; height: 58px; object-fit: contain; }
+.productos b { display: block; font-weight: 600; line-height: 1.25; }
+.estado { font-weight: 600; }
+.estado.Agotado { color: var(--rojo); }
+.estado.Oculto { color: var(--gris); }
+details { border-bottom: 1px solid var(--linea); background: #fff; }
+summary { padding: .9rem 1.3rem; cursor: pointer; font-weight: 600; }
+summary span { display: block; font-weight: 400; color: var(--gris); }
+details .texto { padding: .2rem 1.3rem 1.3rem; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+.numeros div { background: #fff; padding: 1rem 1.2rem; }
+.numeros b { display: block; font-size: 2rem; line-height: 1.1; }
+.vistos li { display: flex; justify-content: space-between; gap: 1rem; background: #fff; padding: .65rem 1.2rem; border-bottom: 1px solid var(--linea); }
+.angosto { max-width: 560px; background: #fff; padding: 1.4rem; margin-bottom: 1rem; }
+dialog { width: min(520px, 100%); max-width: 100%; max-height: 94dvh; margin: auto; padding: 1.4rem; border: 0; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog h2 { font: 1.5rem/1.2 Alfa, serif; color: var(--rojo); margin-bottom: 1rem; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.previa { width: 110px; height: 110px; object-fit: contain; margin-bottom: 1rem; background: #F5F5F3; }
+#dicho { position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 20; max-width: calc(100vw - 2rem); background: #000; color: #fff; padding: .8rem 1.3rem; text-align: center; }
+#dicho:empty { display: none; }
+@media (max-width: 640px) {
+  .pedido { grid-template-columns: minmax(0, 1fr); }
+  .productos button { grid-template-columns: 52px minmax(0, 1fr) auto; gap: .2rem .9rem; }
+  .productos img { width: 52px; height: 52px; grid-row: span 2; }
+  .productos .monto { grid-column: 2; }
+  .productos .estado { grid-column: 3; grid-row: 1 / span 2; }
+  dialog { margin: auto 0 0; }
+}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro"><strong><img src="img/logo.webp" alt="">Panel Happy Day</strong><a href="./">Ver la página</a></div></header>
+<div class="demo"><p class="dentro">Panel de demostración. Todo queda solo en este navegador: la tienda no recibe pedidos ni mensajes, los correos no se envían y los cambios no los ve nadie más.</p></div>
+<nav class="pestanas" aria-label="Secciones del panel"><div class="dentro" id="pestanas"></div></nav>
+<main class="dentro" id="contenido"></main>
+<dialog id="editor" aria-labelledby="editor-titulo"></dialog>
+<p id="dicho" role="status"></p>
+<noscript><p class="dentro">El panel necesita JavaScript.</p></noscript>
+
+<script src="tienda.js"></script>
+<script>
+const contenido = $("#contenido"), editor = $("#editor");
+const TIPOS = [...new Set(BASE.map(p => p.tipo))];
+const boton = (texto, onclick, clase = "") => crear("button", { type: "button", className: `boton ${clase}`, textContent: texto, onclick });
+const parrafo = (texto, className = "") => crear("p", { textContent: texto, className });
+const vacio = (texto, enlace, href) => crear("div", { className: "vacio" }, parrafo(texto), crear("a", { className: "boton", href, textContent: enlace }));
+const titulo = texto => crear("h1", { tabIndex: -1, textContent: texto });
+const cuando = f => crear("time", { textContent: fecha(f) });
+const campo = (texto, control, ayuda) => crear("label", { className: "campo" }, texto, control, ...(ayuda ? [crear("small", { textContent: ayuda })] : []));
+const lista = (valores, elegido, props = {}) => crear("select", props, ...valores.map(v => crear("option", { textContent: v, value: v, selected: v === elegido })));
+let reloj;
+function decir(texto) { $("#dicho").textContent = texto; clearTimeout(reloj); reloj = setTimeout(() => $("#dicho").textContent = "", 4000); }
+const SIN_ESPACIO = "No se pudo guardar: el navegador no tiene espacio o bloquea el almacenamiento.";
+
+const SECCIONES = {
+  pedidos: ["Pedidos", () => {
+    const pedidos = leer("pedidos", []);
+    return pedidos.length ? pedidos.map(o => {
+      const estado = lista(ESTADOS(o), o.estado, { onchange: e => cambiarEstado(o.orden, e.target.value) });
+      return crear("article", { className: "ficha" }, crear("header", {}, crear("h2", { textContent: `Pedido ${o.orden}` }), cuando(o.fecha)),
+        crear("div", { className: "pedido" }, crear("div", {}, parrafo(`${o.nombre}, ${o.correo}`), parrafo(detalle(o), "texto"), parrafo(`Pago de prueba con ${o.medio.toLowerCase()}`, "suave")), campo("Estado", estado, "Al cambiarlo se escribe un correo para el cliente.")));
+    }) : [vacio("Todavía no hay pedidos. Agrega un producto a la bolsa y haz un pago de prueba para ver uno aquí.", "Ir a los productos", "./#catalogo")];
+  }],
+  productos: ["Productos", () => {
+    const filas = crear("ul", { className: "productos" }), todos = catalogo();
+    const pintar = busca => {
+      const van = todos.filter(p => `${p.nombre} ${p.tipo} ${p.personaje}`.toLowerCase().includes(busca.trim().toLowerCase()));
+      filas.replaceChildren(...van.map(p => crear("li", {}, crear("button", { type: "button", onclick: () => editar(p) }, crear("img", { src: foto(p), alt: "", loading: "lazy" }),
+        crear("span", {}, crear("b", { textContent: p.nombre }), crear("span", { className: "suave", textContent: p.personaje ? `${p.tipo}, ${p.personaje}` : p.tipo })),
+        crear("span", { className: "monto", textContent: p.precio == null ? "Sin precio" : pesos(p.precio) }), crear("span", { className: `estado ${p.estado}`, textContent: p.estado })))));
+      if (!van.length) filas.append(crear("li", { className: "vacio", textContent: "Ningún producto coincide con la búsqueda." }));
+    };
+    pintar("");
+    return [crear("div", { className: "tope" }, crear("label", { className: "campo buscar" }, "Buscar", crear("input", { type: "search", oninput: e => pintar(e.target.value) })), boton("Agregar producto", () => editar())), filas];
+  }],
+  mensajes: ["Mensajes", () => {
+    const m = leer("mensajes", []);
+    return m.length ? m.map(m => crear("article", { className: "ficha" }, crear("header", {}, crear("h2", { textContent: m.motivo }), cuando(m.fecha)), parrafo(`${m.nombre}, ${m.correo}`, "suave"), parrafo(m.mensaje, "texto")))
+      : [vacio("Todavía no hay mensajes. Llegan aquí desde el formulario de contacto de la página.", "Ir al formulario", "./#contacto")];
+  }],
+  correos: ["Correos", () => {
+    const c = leer("correos", []);
+    return c.length ? [parrafo("Así se verían los correos automáticos. Ninguno se envió.", "suave"), crear("br"), ...c.map(c => crear("details", {}, crear("summary", {}, c.asunto, crear("span", { textContent: `Para: ${c.para}. ${fecha(c.fecha)}` })), parrafo(c.cuerpo, "texto")))]
+      : [vacio("Todavía no hay correos. Se escriben al recibir un pedido o un mensaje, y al cambiar el estado de un pedido.", "Ir a la página", "./")];
+  }],
+  actividad: ["Actividad", () => {
+    const a = leer("actividad", {}), total = n => Object.entries(a).filter(([k]) => k.split("|")[0] === n).reduce((t, [, v]) => t + v, 0);
+    const vistos = Object.entries(a).filter(([k]) => k.startsWith("view_item|")).sort((x, y) => y[1] - x[1]).slice(0, 8);
+    return [parrafo(GA ? `Google Analytics está conectado con ${GA}. Aquí se cuenta solo lo hecho en este navegador.` : "Aquí se cuenta solo lo hecho en este navegador. Las visitas de todo el público se verán en Google Analytics cuando se agregue su identificador en Ajustes.", "suave"), crear("br"),
+      crear("div", { className: "numeros" }, ...[["Visitas", "visita"], ["Productos vistos", "view_item"], ["Agregados a la bolsa", "add_to_cart"], ["Compras de prueba", "compra_de_prueba"]].map(([t, n]) => crear("div", {}, crear("b", { textContent: total(n) }), t))),
+      ...(vistos.length ? [crear("h2", { textContent: "Lo más visto" }), crear("ul", { className: "vistos" }, ...vistos.map(([k, v]) => crear("li", {}, k.split("|")[1], crear("b", { textContent: v }))))] : [])];
+  }],
+  ajustes: ["Ajustes", () => {
+    const a = ajustes();
+    const f = crear("form", { className: "angosto", onsubmit: e => {
+      e.preventDefault();
+      const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()]));
+      v.whatsapp = v.whatsapp.replace(/\D/g, "");
+      v.analytics = v.analytics.toUpperCase();
+      decir(guardarEn("ajustes", v) ? "Ajustes guardados en este navegador" : SIN_ESPACIO);
+    } },
+      campo("WhatsApp de la tienda", crear("input", { name: "whatsapp", type: "tel", value: a.whatsapp, pattern: "[+0-9 \\(\\)\\-]{8,20}" }), "Con código de país. Activa los botones de WhatsApp en la página."),
+      campo("Correo de la tienda", crear("input", { name: "correo", type: "email", value: a.correo }), "Quien recibiría el aviso de cada pedido y mensaje."),
+      campo("Identificador de Google Analytics", crear("input", { name: "analytics", value: a.analytics, pattern: "[Gg]-[A-Za-z0-9]{4,}" }), "Empieza con G-. Si es real, las visitas de este navegador se envían a Google."),
+      crear("button", { className: "boton", textContent: "Guardar ajustes" }));
+    return [f, crear("div", { className: "angosto" }, parrafo("Borra pedidos, mensajes, correos, ajustes y cambios del catálogo de este navegador."), crear("br"), boton("Borrar datos de prueba", () => {
+      if (!confirm("¿Borrar todos los datos de prueba de este navegador? No se pueden recuperar.")) return;
+      for (const k of Object.keys(localStorage)) if (k.startsWith("happyday:")) localStorage.removeItem(k);
+      mostrar();
+      decir("Datos de prueba borrados");
+    }, "linea"))];
+  }],
+};
+
+function cambiarEstado(orden, estado) {
+  const pedidos = leer("pedidos", []), o = pedidos.find(o => o.orden === orden);
+  if (!o || o.estado === estado) return;
+  o.estado = estado;
+  if (!guardarEn("pedidos", pedidos)) return decir(SIN_ESPACIO);
+  if (estado === "Nuevo") return decir("Estado actualizado");
+  const frase = { "En preparación": "Estamos preparando tu pedido.", "Enviado": "Tu pedido va en camino.", "Listo para retirar": `Tu pedido está listo. ${o.entrega} en Mall Pumay, Av. 5 de Abril 33, Maipú.`, "Entregado": "Entregamos tu pedido. Gracias por comprar en Happy Day." }[estado];
+  correoSimulado(o.correo, `Pedido ${o.orden}: ${estado.toLowerCase()}`, `Hola ${o.nombre}:\n\n${frase}\n\n${detalle(o)}`);
+  decir("Estado actualizado. El correo de prueba está en Correos.");
+}
+
+/** Reduce la foto a 600 px para que quepa en el navegador. */
+async function reducir(archivo) {
+  const b = await createImageBitmap(archivo), e = Math.min(1, 600 / Math.max(b.width, b.height));
+  const c = crear("canvas", { width: Math.round(b.width * e), height: Math.round(b.height * e) });
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(b, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .82);
+}
+function editar(p) {
+  const propio = !p || !!p.imagen;
+  let imagen = p?.imagen;
+  const previa = crear("img", { className: "previa", alt: "", hidden: !p, src: p ? foto(p) : "" });
+  const aviso = Object.assign(parrafo("", "suave"), { role: "alert" });
+  const archivo = crear("input", { type: "file", accept: "image/*", required: !p, onchange: async e => {
+    if (!e.target.files[0]) return;
+    try { imagen = await reducir(e.target.files[0]); previa.src = imagen; previa.hidden = false; aviso.textContent = ""; }
+    catch { e.target.value = ""; aviso.textContent = "No se pudo abrir esa foto. Prueba con un JPG o PNG."; }
+  } });
+  const personajes = [...new Set(catalogo().map(p => p.personaje).filter(Boolean))];
+  const f = crear("form", { onsubmit: e => {
+    e.preventDefault();
+    if (propio && !imagen) return aviso.textContent = "La foto todavía se está preparando. Intenta de nuevo en un momento.";
+    const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()]));
+    if (!v.nombre) return aviso.textContent = "Escribe el nombre del producto.";
+    v.precio = v.precio ? Number(v.precio) : null;
+    let bien;
+    if (propio) {
+      const nuevos = leer("nuevos", []), id = p?.foto ?? "n" + Date.now(), q = { foto: id, ...v, imagen };
+      bien = guardarEn("nuevos", p ? nuevos.map(n => n.foto === id ? q : n) : [q, ...nuevos]);
+    } else bien = guardarEn("cambios", { ...leer("cambios", {}), [p.foto]: v });
+    if (!bien) return aviso.textContent = SIN_ESPACIO;
+    editor.close();
+    mostrar();
+    decir(`${v.nombre} se guardó en este navegador`);
+  } }, crear("h2", { id: "editor-titulo", textContent: p ? "Editar producto" : "Agregar producto" }), previa,
+    ...(propio ? [campo("Foto", archivo)] : []),
+    campo("Nombre", crear("input", { name: "nombre", value: p?.nombre || "", required: true, maxLength: 80 })),
+    crear("div", { className: "dos" }, campo("Tipo", lista(TIPOS, p?.tipo, { name: "tipo" })), campo("Personaje", crear("input", { name: "personaje", value: p?.personaje || "", maxLength: 40 }), personajes.slice(0, 3).join(", ") + "…"),
+      campo("Precio en pesos", crear("input", { name: "precio", type: "number", min: 1, max: 9999999, step: 1, inputMode: "numeric", value: p?.precio ?? "" }), "Vacío si no está definido."), campo("Estado", lista(["Disponible", "Agotado", "Oculto"], p?.estado, { name: "estado" }))),
+    aviso, crear("div", { className: "acciones" }, crear("button", { className: "boton", textContent: "Guardar producto" }), boton("Cancelar", () => editor.close(), "linea"),
+      ...(p && propio ? [boton("Eliminar", () => { if (confirm(`¿Eliminar "${p.nombre}"? No se puede recuperar.`)) { guardarEn("nuevos", leer("nuevos", []).filter(n => n.foto !== p.foto)); editor.close(); mostrar(); decir("Producto eliminado"); } }, "linea")] : [])));
+  editor.replaceChildren(f);
+  editor.showModal();
+}
+editor.onclick = e => { if (e.target === editor) { const r = editor.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) editor.close(); } };
+
+function mostrar(enfocar) {
+  const id = SECCIONES[location.hash.slice(1)] ? location.hash.slice(1) : "pedidos";
+  const [nombre, partes] = SECCIONES[id];
+  $("#pestanas").replaceChildren(...Object.entries(SECCIONES).map(([k, [t]]) => {
+    const a = crear("a", { href: `#${k}`, textContent: t });
+    if (k === id) a.setAttribute("aria-current", "page");
+    return a;
+  }));
+  contenido.replaceChildren(crear("div", { className: "tope" }, titulo(nombre)), ...partes());
+  if (enfocar) { scrollTo(0, 0); $("h1").focus({ preventScroll: true }); $("[aria-current]").scrollIntoView({ inline: "center", block: "nearest" }); }
+}
+addEventListener("hashchange", () => mostrar(true));
+addEventListener("storage", () => { if (!editor.open) mostrar(); });
+addEventListener("pageshow", e => { if (e.persisted) mostrar(); });
+mostrar();
+</script>
+</body>
+</html>
