@@ -8,6 +8,8 @@ const TIENDA = {
   analytics: "", // identificador de Google Analytics 4, empieza con G-
   correo: "",
 };
+const PLAN = document.documentElement.dataset.plan || ""; // "landing", "negocio" o vacío en Prime
+const RAIZ = new URL(".", document.currentScript.src).href;
 const PRECIO_DE_PRUEBA = 1000; // la tienda no publica precios
 
 // [foto, nombre, tipo, personaje, código de la publicación en Instagram]
@@ -77,8 +79,8 @@ function guardarEn(clave, valor) {
   try { localStorage.setItem("happyday:" + clave, JSON.stringify(valor)); return true; } catch { return false; }
 }
 
-/** Lo que se completó en Ajustes del panel se suma a los datos reales, solo en este navegador. */
-const ajustes = () => ({ ...TIENDA, ...leer("ajustes", {}) });
+/** Lo que se completó en Ajustes del panel se suma a los datos reales, solo en este navegador. Landing y Negocio no tienen panel. */
+const ajustes = () => PLAN ? TIENDA : { ...TIENDA, ...leer("ajustes", {}) };
 
 /** Catálogo con los cambios del panel. "foto" es el identificador. Estado: Disponible, Agotado u Oculto. */
 function catalogo() {
@@ -86,8 +88,8 @@ function catalogo() {
   return [...leer("nuevos", []), ...BASE].map(p => ({ precio: null, estado: "Disponible", ...p, ...cambios[p.foto] }));
 }
 const precio = p => p.precio ?? PRECIO_DE_PRUEBA;
-const foto = p => p.imagen || `img/${ENTERAS.has(p.foto) ? "p" : "c"}${p.foto}.webp`;
-const fotoGrande = p => p.imagen || `img/p${p.foto}.webp`;
+const foto = p => p.imagen || `${RAIZ}img/${ENTERAS.has(p.foto) ? "p" : "c"}${p.foto}.webp`;
+const fotoGrande = p => p.imagen || `${RAIZ}img/p${p.foto}.webp`;
 
 const sumar = (clave, dato) => guardarEn(clave, [dato, ...leer(clave, [])].slice(0, 200));
 /** Un servidor enviaría este correo. Aquí solo queda escrito para verlo en el panel. */
@@ -105,10 +107,12 @@ function registrarPedido(o) {
 /* Actividad. Cuenta en este navegador y, si hay un identificador válido, también en Google Analytics. */
 const GA = /^G-[A-Z0-9]{4,}$/.test(ajustes().analytics) ? ajustes().analytics : "";
 function evento(nombre, datos = {}) {
-  const a = leer("actividad", {});
-  const c = datos.item_name ? `${nombre}|${datos.item_name}` : nombre;
-  a[c] = (a[c] || 0) + 1;
-  guardarEn("actividad", a);
+  if (!PLAN) {
+    const a = leer("actividad", {});
+    const c = datos.item_name ? `${nombre}|${datos.item_name}` : nombre;
+    a[c] = (a[c] || 0) + 1;
+    guardarEn("actividad", a);
+  }
   if (GA && nombre !== "visita") gtag("event", nombre, datos);
 }
 function gtag() { (window.dataLayer ||= []).push(arguments); }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-CL" data-plan="negocio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Productos | Happy Day</title>
+<meta name="description" content="Peluches, figuras, llaveros y regalos en Mall Pumay, Maipú. Envíos a todo Chile.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C4161C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Happy Day, juguetería en Maipú">
+<meta property="og:description" content="Peluches, figuras, llaveros y regalos en Mall Pumay, Maipú. Envíos a todo Chile.">
+<meta property="og:url" content="https://impulsestudiocl.github.io/happyday-/negocio/productos.html">
+<meta property="og:image" content="https://impulsestudiocl.github.io/happyday-/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/logo.webp">
+<link rel="preload" href="../fonts/alfa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<p class="aviso">Enviamos a todo Chile</p>
+<header class="marca"><a href="./"><img src="../img/logo.webp" alt="" width="68" height="68">Happy Day</a></header>
+<nav class="menu" aria-label="Principal">
+  <ul>
+    <li><a href="./">Inicio</a></li>
+    <li><a href="productos.html" aria-current="page">Productos</a></li>
+    <li><a href="contacto.html">Contacto y tiendas</a></li>
+  </ul>
+</nav>
+
+<main id="contenido">
+<section id="catalogo">
+  <div class="dentro">
+    <h1 class="titulo">Productos</h1>
+    <p class="bajada">Elige uno para pagarlo o preguntarnos por él.</p>
+    <div class="filtros" id="filtros"></div>
+    <p class="saltar" role="status" id="conteo"></p>
+    <ul class="todos" id="todos"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="dentro">
+    <div><h2>Happy Day</h2><p>Juguetería y paquetería en Mall Pumay, Maipú.</p></div>
+    <div><h2>Visítanos</h2><a href="contacto.html#visita">Local 18 y módulo</a></div>
+    <div><h2>Escríbenos</h2><a href="https://www.instagram.com/happy.dayspa/" target="_blank" rel="noopener">@happy.dayspa en Instagram</a><br><a href="contacto.html">Formulario de contacto</a></div>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Accesos rápidos">
+  <a href="./"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a>
+  <a href="productos.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Productos</a>
+  <a href="contacto.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contacto</a>
+  <a href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 5v-5H4z"/></svg>Escribir</a>
+</nav>
+
+<dialog id="dialogo" aria-labelledby="ficha-nombre">
+  <button class="cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="ficha">
+    <img alt="">
+    <div>
+      <h2 id="ficha-nombre"></h2>
+      <p>Copiamos esta pregunta y abrimos el chat de Instagram. Ahí solo tienes que pegarla.</p>
+      <blockquote></blockquote>
+      <div class="compra">
+        <a class="boton" id="copiar" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Copiar y abrir el chat</a>
+        <button class="boton linea" id="comprar">Comprar con Webpay</button>
+        <a class="boton linea" id="por-whatsapp" target="_blank" rel="noopener" hidden>Preguntar por WhatsApp</a>
+      </div>
+      <p role="status" id="aviso"></p>
+      <a class="extra" id="compartir" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <a class="extra" id="publicacion" target="_blank" rel="noopener">Ver la publicación</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="bolsa" aria-labelledby="bolsa-titulo">
+  <button class="cerrar" aria-label="Cerrar la compra"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="bolsa" id="bolsa-cuerpo"></div>
+</dialog>
+
+<script src="../tienda.js"></script>
+<script src="../comun.js"></script>
+<script src="negocio.js"></script>
+</body>
+</html>
