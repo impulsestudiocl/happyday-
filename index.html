@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy Day | Juguetería en Maipú: peluches, figuras y coleccionables</title>
 <meta name="description" content="Juguetería en Mall Pumay, Maipú. Peluches, figuras, llaveros, squishy y mochilas de Stitch, Sanrio, One Piece, Pokémon y Snoopy. Envíos a todo Chile.">
 <meta name="theme-color" content="#C4161C">
@@ -33,6 +33,8 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 4rem; }
 body { font: 400 1.0625rem/1.5 Jost, system-ui, sans-serif; color: #000; background: #fff; }
 img { display: block; max-width: 100%; }
+a, button { touch-action: manipulation; }
+html:has(dialog[open]) { overflow: hidden; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 a { color: inherit; }
 ul { list-style: none; padding: 0; }
@@ -67,6 +69,8 @@ ul { list-style: none; padding: 0; }
 .pista.atras i { scale: -1 1; }
 .pista.come i { animation: comer .16s linear infinite alternate; }
 @keyframes comer { to { --boca: 2deg; } }
+
+.barra { display: none; }
 
 /* Portada */
 .portada { position: relative; display: grid; grid-template-columns: 57fr 43fr; min-height: min(640px, 76vh); background: var(--granate) url(img/patron.svg) center / 300px; overflow: hidden; }
@@ -224,32 +228,135 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .ficha blockquote { padding: .8rem 1rem; background: #F5F5F3; border-left: 4px solid var(--rojo); }
 .cerrar { position: absolute; top: .6rem; right: .6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #fff; display: grid; place-items: center; z-index: 2; }
 
+/* En pantallas táctiles el :hover se queda pegado: se responde al toque */
+@media (hover: none) {
+  .circulos a:hover img, .colecciones a:hover img, .producto button:hover img:not(.entera) { transform: none; }
+  .circulos a:active img, .colecciones a:active img, .producto button:active img:not(.entera) { transform: scale(.94); transition-duration: .12s; transition-delay: 0s; }
+}
+
+/* Celular y tableta vertical */
 @media (max-width: 860px) {
-  .menu ul { justify-content: flex-start; }
-  .marca img { width: 58px; height: 58px; }
-  .portada { grid-template-columns: 1fr; }
-  .portada .foto { margin: 0 -8%; height: min(86vw, 400px); border-width: 0 0 8px; border-radius: 0 0 50% 50% / 0 0 22% 22%; box-shadow: none; }
-  .portada .texto { padding: 1.8rem 1rem 2.6rem; }
-  .circulos { grid-template-columns: repeat(3, 1fr); gap: 2.9rem 1rem; }
+  html { scroll-padding-top: 5.2rem; }
+  body { padding-bottom: calc(4.1rem + env(safe-area-inset-bottom)); }
+  section { padding-block: 2.4rem; }
+  .titulo { font-size: clamp(1.7rem, 7.6vw, 2.6rem); }
+  .aviso { padding: .4rem 1rem; font-size: .95rem; }
+
+  /* Marca fija arriba; el menú pasa a la barra de abajo */
+  .marca { position: sticky; top: 0; z-index: 51; height: 58px; padding: 0; align-items: center; background: #fff; }
+  .marca a { font-size: 1.6rem; gap: .6rem; }
+  .marca img { width: 44px; height: 44px; }
+  .menu { top: 58px; }
+  .menu ul { display: none; }
+  .barra { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #fff; box-shadow: 0 -2px 14px rgb(0 0 0 / .16); }
+  .barra a { display: grid; justify-items: center; align-content: center; gap: 2px; height: 4.1rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
+  .barra a:active { background: #F1F1EE; }
+  .barra a:last-child { background: var(--rojo); color: #fff; }
+  .barra :focus-visible { outline-offset: -4px; }
+  .barra a:last-child:focus-visible { outline-color: #fff; }
+
+  .portada { grid-template-columns: 1fr; min-height: 0; }
+  .portada .foto { margin: 0 -8%; height: clamp(230px, 41svh, 460px); border-width: 0 0 7px; border-radius: 0 0 50% 50% / 0 0 18% 18%; box-shadow: none; }
+  .escena { width: max(126cqw, 170cqh); translate: -51% -46%; }
+  .portada .texto { padding: 1.1rem 1rem 1.7rem; }
+  .portada .cursiva { font-size: clamp(1.3rem, 6vw, 2rem); }
+  .portada .bloque { font-size: clamp(2.3rem, 11.4vw, 4.4rem); margin: .2rem 0 .8rem; }
+  .portada p { margin-bottom: 1.1rem; font-size: 1.05rem; line-height: 1.4; }
+  .portada .boton { width: 100%; max-width: 22rem; }
+
+  .circulos { grid-template-columns: repeat(3, 1fr); gap: 2.6rem .9rem; margin-top: 3.2rem; }
   .circulos a { font-size: 1.05rem; }
-  .elegidos { grid-auto-columns: 62%; gap: 1.4rem; }
+  .disco { margin-bottom: .6rem; }
+  /* El carrusel llega a los bordes y deja asomar el siguiente */
+  .elegidos { grid-auto-columns: min(60%, 260px); gap: 1.1rem; margin-inline: calc(var(--lado) * -1); padding-inline: var(--lado); scroll-padding-inline: var(--lado); }
   .flecha { display: none; }
-  .colecciones { grid-template-columns: 1fr 1fr; grid-auto-rows: 47vw; gap: 10px; }
-  .colecciones a { padding: .9rem 1rem; }
-  .pasos ol { grid-template-columns: minmax(0, 1fr); }
-  .toldo i { zoom: .72; }
-  .juego .dentro { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .juego .cursiva { margin-inline: auto; }
+  .centro { margin-top: 1.7rem; }
+  .colecciones { grid-template-columns: 1fr 1fr; grid-template-rows: min(63vw, 460px); grid-auto-rows: min(42vw, 300px); gap: 10px; margin-top: 1.4rem; }
+  .colecciones .alta { grid-row: auto; }
+  .colecciones a, .colecciones .alta a { padding: .8rem 1rem; font-size: clamp(1.2rem, 5.4vw, 2rem); }
+
+  .juego .dentro { grid-template-columns: minmax(0, 1fr); gap: .9rem; text-align: center; }
+  .juego { padding-block: 1.5rem 2rem; }
+  .juego h2 { font-size: clamp(1.4rem, 7.6vw, 3.4rem); }
+  .letrero { margin-block: 9px; padding: .35em 0 .4em; font-size: 1.15rem; }
+  .juego .cursiva { margin: .5rem auto 0; font-size: 1.12rem; max-width: 32ch; }
+  .maquina { max-width: 600px; margin-inline: auto; }
+  .mandos { grid-template-columns: 3.4rem 3.4rem 1fr; margin-top: 10px; }
+  .mandos button { min-height: 3rem; }
   .resultado { padding: 10px; }
-  .resultado .boton { padding: .4rem .8rem; font-size: .95rem; }
-  .todos { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
-  .filtros { justify-content: stretch; }
-  .grupo { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--lado) * -1); padding: 4px var(--lado); scrollbar-width: none; }
-  .grupo button { flex: none; }
-  .visita .dentro, .pie .dentro, .ficha { grid-template-columns: minmax(0, 1fr); }
-  .visita .local { min-height: 0; height: 75vw; }
-  .ficha > img { max-height: 46vh; }
-  .ficha > div { padding: 1.3rem; }
+  .resultado .boton { padding: .4rem .9rem; font-size: .95rem; }
+
+  /* Filtros en una sola fila que acompaña mientras se recorre el catálogo */
+  .bajada { margin: .6rem auto .9rem; line-height: 1.4; }
+  .filtros { position: sticky; top: 76px; z-index: 40; display: flex; justify-content: flex-start; gap: .5rem; margin: 0 calc(var(--lado) * -1) 1.3rem; padding: .6rem var(--lado); overflow-x: auto; scrollbar-width: none; background: #fff; }
+  .grupo { flex: none; flex-wrap: nowrap; }
+  .grupo + .grupo { padding-left: .6rem; border-left: 2px solid #ddd; }
+  .grupo button { flex: none; background: #fff; }
+  .todos { grid-template-columns: repeat(auto-fill, minmax(min(150px, 42vw), 1fr)); gap: 1.8rem 1rem; }
+  .producto img { margin-bottom: .7rem; }
+  .producto .nombre { font-size: 1rem; line-height: 1.25; }
+  .producto .detalle { margin-bottom: .7rem; }
+
+  .pasos ol { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; margin-top: 1.5rem; }
+  .pasos li { padding-left: 4.2rem; }
+  .pasos li::before { width: 3.1rem; height: 3.1rem; font-size: 1.5rem; line-height: 3.1rem; }
+  .pasos h3 { font-size: 1.3rem; }
+  .toldo i { zoom: .72; }
+  .visita .dentro, .pie .dentro { grid-template-columns: minmax(0, 1fr); }
+  .visita .local { min-height: 0; height: min(68vw, 460px); }
+  .visita .texto { padding-block: 1.8rem 2.2rem; }
+  .visita .titulo { padding-top: 0; }
+  .visita .boton { flex: 1 1 12rem; }
+  .pie { padding-block: 2rem 1.6rem; }
+  .pie .dentro { gap: 1.3rem; }
+  .pie h2 { margin-bottom: .3rem; }
+  .pie a { padding: .65rem 0; }
+
+  /* La ficha sube desde abajo, con el botón siempre a mano */
+  dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; overscroll-behavior: contain; }
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .ficha > img { aspect-ratio: auto; height: 40dvh; }
+  .ficha > div { padding: 1.1rem 1.2rem calc(1rem + env(safe-area-inset-bottom)); gap: .75rem; }
+  .ficha h2 { font-size: 1.4rem; }
+  .ficha .boton { width: 100%; min-height: 3.3rem; position: sticky; bottom: .8rem; }
+  #publicacion { align-self: center; padding: .5rem; }
+  #aviso:empty { display: none; }
+}
+@media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
+  .escena { width: max(102cqw, 150cqh); }
+}
+/* Celulares bajos: que el botón de la portada se vea sin bajar */
+@media (max-width: 860px) and (max-height: 730px) and (orientation: portrait) {
+  .portada .foto { height: 33svh; }
+  .escena { width: max(108cqw, 156cqh); }
+  .portada .texto { padding: .7rem 1rem 1.3rem; }
+  .portada .cursiva { font-size: 1.25rem; }
+  .portada .bloque { font-size: 2.2rem; margin-bottom: .6rem; }
+  .portada p { font-size: 1rem; margin-bottom: .8rem; }
+}
+/* Celular acostado */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .aviso { display: none; }
+  .marca { position: static; height: 50px; padding: 0; align-items: center; }
+  .marca img { width: 38px; height: 38px; }
+  .menu { top: 0; }
+  .filtros { top: 18px; }
+  html { scroll-padding-top: 2rem; }
+  .portada { grid-template-columns: 55fr 45fr; min-height: 0; }
+  .portada .foto { height: auto; min-height: 250px; margin: -4% 0 -4% -2%; border-width: 0 7px 0 0; border-radius: 0 48% 48% 0 / 0 50% 50% 0; }
+  .escena { width: max(108cqw, 156cqh); }
+  .portada .texto { padding: 1rem; }
+  .portada .cursiva { font-size: 1.3rem; }
+  .portada .bloque { font-size: 2.3rem; margin-bottom: .8rem; }
+  .portada p { display: none; }
+  .portada .foto { min-height: 240px; }
+  body { padding-bottom: calc(2.8rem + env(safe-area-inset-bottom)); }
+  .barra a { grid-auto-flow: column; justify-content: center; align-items: center; gap: .5rem; height: 2.8rem; }
+  .barra svg { width: 20px; height: 20px; }
+  .juego .dentro { grid-template-columns: 1fr minmax(0, 340px); text-align: left; }
+  .juego .cursiva { margin-inline: 0; }
+  .ficha { grid-template-columns: 2fr 3fr; }
+  .ficha > img { height: 100%; max-height: 92dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -346,7 +453,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   <div class="dentro">
     <div>
       <h2>Juega a la garra</h2>
-      <p class="cursiva">¿No sabes qué regalar? Baja la garra y mira qué te toca, o toca el que quieras sacar.</p>
+      <p class="cursiva">¿No sabes qué regalar? Baja la garra o toca el que quieras sacar.</p>
     </div>
     <div class="maquina" id="maquina">
       <div class="letrero" id="letrero">Happy Day</div>
@@ -430,6 +537,13 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
     <div><h2>Escríbenos</h2><a href="https://www.instagram.com/happy.dayspa/" target="_blank" rel="noopener">@happy.dayspa en Instagram</a></div>
   </div>
 </footer>
+
+<nav class="barra" aria-label="Accesos rápidos">
+  <a href="#catalogo" data-campo=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Productos</a>
+  <a href="#garra-juego"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M8 7h8l-1 4H9zM9 11l-4 4 1 5 3 2M15 11l4 4-1 5-3 2"/></svg>Garra</a>
+  <a href="#visita"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tiendas</a>
+  <a href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 5v-5H4z"/></svg>Escribir</a>
+</nav>
 
 <dialog id="dialogo" aria-labelledby="ficha-nombre">
   <button class="cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -526,6 +640,7 @@ for (const p of PRODUCTOS) $("#todos").append(p.tarjeta = tarjeta(p));
 for (const b of document.querySelectorAll("[data-ir]")) b.onclick = () => $("#elegidos").scrollBy({ left: b.dataset.ir * $("#elegidos").clientWidth, behavior: quieto ? "auto" : "smooth" });
 
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const movil = matchMedia("(max-width: 860px)");
 const PRIMEROS = 12;
 function filtrar(campo, valor, completo = !!campo) {
   const enPantalla = c => c.bottom > 0 && c.top < innerHeight;
@@ -545,10 +660,16 @@ function filtrar(campo, valor, completo = !!campo) {
       { duration: 380, easing: "cubic-bezier(.2, .8, .2, 1)" });
   }
 }
+// Los filtros quedan fijos en celular: si ya se había bajado, se vuelve al comienzo de la lista
+function alInicio(boton) {
+  boton.scrollIntoView({ inline: "center", block: "nearest", behavior: quieto ? "auto" : "smooth" });
+  const tope = $("#filtros").getBoundingClientRect().bottom, lista = $("#todos").getBoundingClientRect().top;
+  if (lista < tope - 5) scrollBy({ top: lista - tope - 12, behavior: "instant" });
+}
 $("#mas").onclick = () => { filtrar("", "", true); PRODUCTOS[PRIMEROS].tarjeta.firstChild.focus(); };
 for (const [titulo, campo] of [["Por tipo", "tipo"], ["Por personaje", "personaje"]]) {
   const valores = [...new Set(PRODUCTOS.map(p => p[campo]).filter(Boolean))];
-  const boton = (texto, c, v) => Object.assign(crear("button", { textContent: texto, onclick: () => filtrar(c, v) }), { campo: c, valor: v });
+  const boton = (texto, c, v) => Object.assign(crear("button", { textContent: texto, onclick: e => { filtrar(c, v); alInicio(e.currentTarget); } }), { campo: c, valor: v });
   $("#filtros").append(crear("div", { className: "grupo", role: "group", ariaLabel: titulo }, ...(campo === "tipo" ? [boton("Todo", "", "")] : []), ...valores.map(v => boton(v, campo, v))));
 }
 for (const a of document.querySelectorAll("a[data-campo]")) a.addEventListener("click", () => filtrar(a.dataset.campo, a.dataset.valor || "", true));
@@ -568,6 +689,7 @@ function abrir(p, origen) {
   $("#aviso").textContent = "";
   dialogo.showModal();
   if (quieto || !origen) return;
+  if (movil.matches) { dialogo.animate({ transform: ["translateY(100%)", "none"] }, { duration: 320, easing: "cubic-bezier(.2, .9, .25, 1)" }); return; }
   // La ficha crece desde lo que se tocó
   const a = origen.getBoundingClientRect(), b = dialogo.getBoundingClientRect();
   const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
