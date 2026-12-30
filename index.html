@@ -71,6 +71,11 @@ ul { list-style: none; padding: 0; }
 @keyframes comer { to { --boca: 2deg; } }
 
 .barra { display: none; }
+.abrir-bolsa { position: absolute; right: var(--lado); top: 3px; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+#bolsa .cerrar { position: sticky; float: right; top: .6rem; margin: .8rem .7rem 0 0; }
+.abrir-bolsa:hover { color: var(--rojo); }
+.abrir-bolsa b { position: absolute; top: 0; right: 0; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; background: var(--rojo); color: #fff; font-size: .8rem; line-height: 21px; text-align: center; }
+.vuela { position: fixed; z-index: 90; object-fit: contain; pointer-events: none; }
 
 /* Portada */
 .portada { position: relative; display: grid; grid-template-columns: 57fr 43fr; min-height: min(640px, 76vh); background: var(--granate) url(img/patron.svg) center / 300px; overflow: hidden; }
@@ -210,6 +215,8 @@ section.portada { padding: 0; }
 .visita dd { margin: 0; }
 .visita address { font-style: normal; margin-bottom: 1.7rem; }
 
+.mapa { display: block; width: 100%; height: clamp(300px, 46vh, 460px); border: 0; background: #E6E6E2; }
+
 /* Pie */
 .pie { background: #000; color: #fff; padding-block: 3.2rem 2.4rem; }
 .pie .dentro { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
@@ -226,7 +233,38 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
 .ficha > div { padding: 3.6rem 1.8rem 1.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .ficha h2 { font-size: 1.6rem; line-height: 1.2; text-transform: uppercase; }
 .ficha blockquote { padding: .8rem 1rem; background: #F5F5F3; border-left: 4px solid var(--rojo); }
+.compra { display: grid; gap: .6rem; justify-items: stretch; }
+/* Bolsa y Webpay de prueba */
+.bolsa { padding: 1.4rem 1.5rem 1.6rem; }
+.bolsa h2 { font: 1.7rem/1.2 Alfa, serif; color: var(--rojo); margin: .3rem 3rem 1rem 0; }
+.bolsa h2:focus { outline: none; }
+.bolsa .boton { width: 100%; }
+.demo { background: #FFF1CF; border-left: 4px solid var(--oro); padding: .7rem .9rem; font-size: .98rem; margin-bottom: 1rem; }
+.linea-bolsa { display: grid; grid-template-columns: 64px 1fr auto; gap: .9rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid #ddd; }
+.linea-bolsa img { width: 64px; height: 64px; object-fit: contain; }
+.linea-bolsa strong { display: block; font-weight: 600; line-height: 1.25; }
+.cantidad { display: grid; grid-template-columns: 44px 1.6rem 44px; align-items: center; text-align: center; box-shadow: inset 0 0 0 1.5px #999; }
+.cantidad button { height: 44px; font-size: 1.3rem; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin: 1rem 0; font-size: 1.15rem; }
+.total b { font-size: 1.6rem; }
+.opciones { border: 0; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .5rem; }
+.opciones legend { font-weight: 700; margin-bottom: .5rem; padding: 0; }
+.opciones label { display: flex; align-items: center; gap: .7rem; min-height: 46px; padding: .4rem .9rem; box-shadow: inset 0 0 0 1.5px #999; cursor: pointer; }
+.opciones label:has(:checked) { box-shadow: inset 0 0 0 2.5px var(--rojo); }
+.opciones input { width: 20px; height: 20px; accent-color: var(--rojo); }
+.pila { display: grid; gap: .6rem; margin-top: 1.2rem; }
+.enlace { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.error { background: #FBE3E4; border-left: 4px solid var(--rojo); padding: .7rem .9rem; margin-bottom: 1rem; }
+.girando { width: 58px; height: 58px; margin: 2.5rem auto 1.2rem; border-radius: 50%; background: conic-gradient(from calc(90deg + var(--boca)), #F2B705 calc(360deg - 2 * var(--boca)), transparent 0); animation: comer .22s linear infinite alternate; }
+.recibo { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1.2rem; margin: 1rem 0; }
+.recibo dt { color: var(--gris); }
+.recibo dd { margin: 0; text-align: right; font-weight: 600; }
 .cerrar { position: absolute; top: .6rem; right: .6rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: #fff; display: grid; place-items: center; z-index: 2; }
+
+@media (min-width: 861px) {
+  .menu ul { padding-inline: calc(var(--lado) + 3.5rem); }
+  #bolsa { width: 460px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; }
+}
 
 /* En pantallas táctiles el :hover se queda pegado: se responde al toque */
 @media (hover: none) {
@@ -246,7 +284,10 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .marca { position: sticky; top: 0; z-index: 51; height: 58px; padding: 0; align-items: center; background: #fff; }
   .marca a { font-size: 1.6rem; gap: .6rem; }
   .marca img { width: 44px; height: 44px; }
-  .menu { top: 58px; }
+  .menu { top: 58px; z-index: 52; }
+  .abrir-bolsa { top: -52px; right: .6rem; }
+  .bolsa { padding: 1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom)); }
+  .mapa { height: 320px; }
   .menu ul { display: none; }
   .barra { position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom); background: #fff; box-shadow: 0 -2px 14px rgb(0 0 0 / .16); }
   .barra a { display: grid; justify-items: center; align-content: center; gap: 2px; height: 4.1rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
@@ -315,10 +356,10 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   /* La ficha sube desde abajo, con el botón siempre a mano */
   dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; overscroll-behavior: contain; }
   .ficha { grid-template-columns: minmax(0, 1fr); }
-  .ficha > img { aspect-ratio: auto; height: 40dvh; }
+  .ficha > img { aspect-ratio: auto; height: 34dvh; }
   .ficha > div { padding: 1.1rem 1.2rem calc(1rem + env(safe-area-inset-bottom)); gap: .75rem; }
   .ficha h2 { font-size: 1.4rem; }
-  .ficha .boton { width: 100%; min-height: 3.3rem; position: sticky; bottom: .8rem; }
+  .compra { width: 100%; position: sticky; bottom: 0; padding-block: .3rem .5rem; background: #fff; }
   #publicacion { align-self: center; padding: .5rem; }
   #aviso:empty { display: none; }
 }
@@ -340,6 +381,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
   .marca { position: static; height: 50px; padding: 0; align-items: center; }
   .marca img { width: 38px; height: 38px; }
   .menu { top: 0; }
+  .abrir-bolsa { position: fixed; top: 4px; }
   .filtros { top: 18px; }
   html { scroll-padding-top: 2rem; }
   .portada { grid-template-columns: 55fr 45fr; min-height: 0; }
@@ -379,6 +421,7 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
     <li><a href="#garra-juego">Juega a la garra</a></li>
     <li><a href="#visita">Tiendas</a></li>
   </ul>
+  <button class="abrir-bolsa" id="abrir-bolsa" aria-label="Abrir la bolsa" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b id="cuenta" hidden></b></button>
   <div class="pista" id="pista" aria-hidden="true"><i></i></div>
 </nav>
 
@@ -522,11 +565,12 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
       </dl>
       <address>Mall Pumay, Av. 5 de Abril 33, Maipú.<br>Metro Plaza de Maipú.</address>
       <div class="acciones">
-        <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Av.+5+de+Abril+33%2C+Maip%C3%BA%2C+Chile" target="_blank" rel="noopener">Abrir en el mapa</a>
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=Mall+Pumay%2C+Av.+5+de+Abril+33%2C+Maip%C3%BA%2C+Chile" target="_blank" rel="noopener">Cómo llegar</a>
         <a class="boton linea" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Pedir un envío</a>
       </div>
     </div>
   </div>
+  <iframe class="mapa" title="Mapa de Happy Day en Mall Pumay, Av. 5 de Abril 33, Maipú" src="https://www.google.com/maps?q=Mall+Pumay,+Av.+5+de+Abril+33,+Maip%C3%BA,+Chile&amp;z=17&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </section>
 </main>
 
@@ -553,12 +597,21 @@ dialog::backdrop { background: rgb(0 0 0 / .65); }
       <h2 id="ficha-nombre"></h2>
       <p>Copiamos esta pregunta y abrimos el chat de Instagram. Ahí solo tienes que pegarla.</p>
       <blockquote></blockquote>
-      <a class="boton" id="copiar" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Copiar y abrir el chat</a>
+      <div class="compra">
+        <a class="boton" id="copiar" href="https://ig.me/m/happy.dayspa" target="_blank" rel="noopener">Copiar y abrir el chat</a>
+        <button class="boton linea" id="agregar">Agregar a la bolsa</button>
+      </div>
       <p role="status" id="aviso"></p>
       <a id="publicacion" target="_blank" rel="noopener">Ver la publicación</a>
     </div>
   </div>
 </dialog>
+
+<dialog id="bolsa" aria-labelledby="bolsa-titulo">
+  <button class="cerrar" aria-label="Cerrar la bolsa"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="bolsa" id="bolsa-cuerpo"></div>
+</dialog>
+<p class="saltar" role="status" id="dicho"></p>
 
 <script>
 // [foto, nombre, tipo, personaje, código de la publicación en Instagram]
@@ -676,7 +729,9 @@ for (const a of document.querySelectorAll("a[data-campo]")) a.addEventListener("
 
 /* Ficha */
 const dialogo = $("#dialogo");
+let enFicha;
 function abrir(p, origen) {
+  enFicha = p;
   // Mientras carga la foto se ve la imagen que ya estaba en pantalla
   const previa = origen && $("img", origen);
   $(".ficha > img").style.backgroundImage = previa ? `url(${previa.src})` : "";
@@ -695,12 +750,120 @@ function abrir(p, origen) {
   const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = a.top + a.height / 2 - b.top - b.height / 2;
   dialogo.animate({ transform: [`translate(${dx}px, ${dy}px) scale(${Math.min(.6, a.width / b.width)})`, "none"], opacity: [0, 1] }, { duration: 340, easing: "cubic-bezier(.2, .9, .25, 1)" });
 }
-$(".cerrar").onclick = () => dialogo.close();
+$(".cerrar", dialogo).onclick = () => dialogo.close();
 dialogo.onclick = e => { if (e.target === dialogo) dialogo.close(); };
 $("#copiar").onclick = () => navigator.clipboard?.writeText($("blockquote", dialogo).textContent)
   .then(() => $("#aviso").textContent = "Pregunta copiada. Pégala en el chat.",
         () => $("#aviso").textContent = "No se pudo copiar. Escribe la pregunta en el chat.");
 
+
+/* Bolsa y Webpay de prueba.
+   La tienda no publica precios: mientras un producto no esté en PRECIOS se usa el monto de prueba.
+   Para cobrar de verdad, pagar() debe pedir la transacción a un servidor con la llave de Transbank;
+   ese servidor calcula el total con sus propios precios y devuelve la dirección de Webpay. */
+const PRECIO_DE_PRUEBA = 1000;
+const PRECIOS = {}; // foto: precio en pesos
+const bolsa = $("#bolsa"), cuerpo = $("#bolsa-cuerpo"), abreBolsa = $("#abrir-bolsa");
+const pesos = n => "$" + n.toLocaleString("es-CL");
+const precio = p => PRECIOS[p.foto] ?? PRECIO_DE_PRUEBA;
+const foto = p => `img/${ENTERAS.has(p.foto) ? "p" : "c"}${p.foto}.webp`;
+let lleva = new Map(); // producto: cantidad
+try {
+  for (const [f, n] of JSON.parse(localStorage.getItem("happyday:bolsa")) || []) {
+    const p = PRODUCTOS.find(p => p.foto === f);
+    if (p && Number.isInteger(n) && n > 0) lleva.set(p, Math.min(n, 9));
+  }
+} catch {}
+const suma = () => [...lleva].reduce((t, [p, n]) => t + precio(p) * n, 0);
+function guardar() {
+  try { localStorage.setItem("happyday:bolsa", JSON.stringify([...lleva].map(([p, n]) => [p.foto, n]))); } catch {}
+  const n = [...lleva.values()].reduce((a, b) => a + b, 0);
+  $("#cuenta").textContent = n;
+  $("#cuenta").hidden = !n;
+  abreBolsa.ariaLabel = n ? `Abrir la bolsa, ${n} ${n === 1 ? "producto" : "productos"}` : "Abrir la bolsa";
+}
+function cambiar(p, d) {
+  const n = Math.min(9, (lleva.get(p) || 0) + d);
+  n > 0 ? lleva.set(p, n) : lleva.delete(p);
+  guardar();
+}
+const boton = (texto, clase, onclick) => crear("button", { textContent: texto, className: clase, onclick });
+const parrafo = (texto, className = "") => crear("p", { textContent: texto, className });
+const AVISO = "Pago de prueba: no se cobra nada ni se piden datos de tarjeta.";
+function pantalla(titulo, ...partes) {
+  cuerpo.replaceChildren(crear("h2", { id: "bolsa-titulo", tabIndex: -1, textContent: titulo }), ...partes);
+  bolsa.scrollTop = 0;
+  if (bolsa.open) $("h2", cuerpo).focus({ preventScroll: true });
+}
+function opciones(nombre, titulo, valores, elegida) {
+  return crear("fieldset", { className: "opciones" }, crear("legend", { textContent: titulo }),
+    ...valores.map(v => crear("label", {}, crear("input", { type: "radio", name: nombre, value: v, checked: v === elegida }), v)));
+}
+const elegido = nombre => $(`[name=${nombre}]:checked`, cuerpo).value;
+const totalDe = n => crear("p", { className: "total" }, crear("span", { textContent: "Total de prueba" }), crear("b", { textContent: pesos(n) }));
+
+let entrega = "Retiro en Local 18";
+function verBolsa(error) {
+  if (!lleva.size) return pantalla("Tu bolsa está vacía", parrafo("Abre un producto y toca “Agregar a la bolsa”."), crear("div", { className: "pila" }, boton("Ver productos", "boton", () => { bolsa.close(); $("#catalogo").scrollIntoView(); })));
+  const filas = [...lleva].map(([p, n]) => {
+    const mover = (d, texto, nombre) => crear("button", { textContent: texto, ariaLabel: `${nombre} ${p.nombre}`, disabled: d > 0 && n === 9, onclick: () => {
+      cambiar(p, d); verBolsa();
+      [...cuerpo.querySelectorAll("button")].find(b => b.ariaLabel === `${nombre} ${p.nombre}`)?.focus({ preventScroll: true });
+    } });
+    return crear("li", { className: "linea-bolsa" }, crear("img", { src: foto(p), alt: "" }),
+      crear("div", {}, crear("strong", { textContent: p.nombre }), `${pesos(precio(p) * n)}`),
+      crear("div", { className: "cantidad" }, mover(-1, "−", "Quitar uno de"), crear("span", { textContent: n }), mover(1, "+", "Agregar uno de")));
+  });
+  const recibe = opciones("entrega", "¿Cómo lo recibes?", ["Retiro en Local 18", "Retiro en el módulo", "Envío a domicilio"], entrega);
+  recibe.onchange = () => entrega = elegido("entrega");
+  pantalla("Tu bolsa", ...(error ? [Object.assign(parrafo(error, "error"), { role: "alert" })] : []),
+    parrafo(`${AVISO} Cada producto figura a ${pesos(PRECIO_DE_PRUEBA)} mientras la tienda define los precios.`, "demo"),
+    crear("ul", {}, ...filas), recibe, totalDe(suma()), boton("Pagar con Webpay", "boton", pagar));
+}
+function pagar() {
+  const pedido = { orden: "HD" + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0"), total: suma(), entrega, lineas: [...lleva] };
+  const enviar = async aprobado => {
+    const medio = elegido("medio"), espera = crear("div", { className: "girando" });
+    pantalla("Confirmando el pago", espera, parrafo("Un momento, no cierres esta ventana."));
+    await new Promise(r => setTimeout(r, 1700));
+    if (!bolsa.open || !espera.isConnected) return; // se cerró mientras esperaba
+    if (!aprobado) return verBolsa("El pago fue rechazado y no se hizo ningún cobro. Puedes intentarlo de nuevo.");
+    lleva = new Map();
+    guardar();
+    const dato = (a, b) => [crear("dt", { textContent: a }), crear("dd", { textContent: b })];
+    pantalla("¡Pago aprobado!", parrafo("Comprobante de prueba: no se cobró nada y la tienda no recibió este pedido.", "demo"),
+      crear("dl", { className: "recibo" }, ...dato("Orden", pedido.orden), ...dato("Fecha", new Date().toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" })), ...dato("Medio", `Webpay, ${medio.toLowerCase()}`), ...dato("Entrega", pedido.entrega), ...pedido.lineas.flatMap(([p, n]) => dato(p.nombre, `× ${n}`))),
+      totalDe(pedido.total), boton("Seguir mirando", "boton", () => bolsa.close()));
+  };
+  pantalla("Webpay", parrafo(`Demostración. ${AVISO}`, "demo"), parrafo(`Orden ${pedido.orden} de Happy Day`), totalDe(pedido.total),
+    opciones("medio", "Elige cómo pagar", ["Débito", "Crédito", "Prepago"], "Débito"),
+    crear("div", { className: "pila" }, boton("Simular pago aprobado", "boton", () => enviar(true)), boton("Simular pago rechazado", "boton linea", () => enviar(false)), boton("Volver a la bolsa", "enlace", () => verBolsa())));
+}
+abreBolsa.onclick = () => {
+  verBolsa();
+  bolsa.showModal();
+  $("h2", cuerpo).focus({ preventScroll: true });
+  bolsa.scrollTop = 0;
+  if (!quieto) bolsa.animate({ transform: [movil.matches ? "translateY(100%)" : "translateX(100%)", "none"] }, { duration: 320, easing: "cubic-bezier(.2, .9, .25, 1)" });
+};
+$(".cerrar", bolsa).onclick = () => bolsa.close();
+bolsa.onclick = e => { if (e.target === bolsa) bolsa.close(); };
+$("#agregar").onclick = () => {
+  const p = enFicha, a = $(".ficha > img").getBoundingClientRect();
+  cambiar(p, 1);
+  dialogo.close();
+  $("#dicho").textContent = `${p.nombre} está en la bolsa`;
+  if (quieto) return;
+  // El producto vuela hasta la bolsa
+  const b = abreBolsa.getBoundingClientRect(), v = crear("img", { src: foto(p), alt: "", className: "vuela" });
+  v.style.cssText = `left:${a.left + a.width / 2 - 90}px;top:${a.top + a.height / 2 - 90}px;width:180px;height:180px`;
+  document.body.append(v);
+  const dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+  v.animate({ transform: ["none", `translate(${dx * .5}px, ${dy * .5 - 70}px) scale(.7) rotate(-14deg)`, `translate(${dx}px, ${dy}px) scale(.12) rotate(10deg)`], opacity: [1, 1, .4] }, { duration: 620, easing: "cubic-bezier(.4, 0, .6, 1)" })
+    .onfinish = () => { v.remove(); abreBolsa.animate({ scale: [1, 1.35, .9, 1] }, { duration: 380 }); };
+};
+abreBolsa.hidden = false;
+guardar();
 
 /* Máquina de garra */
 const maquina = $("#maquina"), vidrio = $("#vidrio"), garra = $("#garra"), cable = $("#cable"), resultado = $("#resultado");
